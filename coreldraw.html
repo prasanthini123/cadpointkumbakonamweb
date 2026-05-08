@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CorelDRAW Course – Cadpoint Kumbakonam</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e63312;
+  --dark: #0f0f1a;
+  --navy: #1a1a2e;
+  --gold: #f5a623;
+  --light: #f7f7fb;
+  --white: #fff;
+  --muted: #888;
+  --border: #e8e8ef;
+  --cd-dark: #003320;
+  --cd-mid: #006640;
+  --cd-accent: #00c853;
+  --cd-light: #69f0ae;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Rajdhani', sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: #fff; color: #222; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+
+/* TOP BAR */
+.topbar { background: var(--dark); padding: 7px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #aaa; flex-wrap: wrap; gap: 6px; }
+.topbar a { color: #aaa; transition: color .2s; }
+.topbar a:hover { color: var(--gold); }
+.topbar-left { display: flex; gap: 20px; }
+.topbar-right { display: flex; gap: 18px; align-items: center; }
+.topbar-right span { color: var(--gold); font-weight: 600; }
+@media(max-width:600px){ .topbar-left{display:none;} }
+
+/* NAVBAR */
+.navbar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+.logo-text { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--navy); }
+.logo-text span { color: var(--red); }
+.nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #555; padding: 8px 16px; border: 1.5px solid var(--border); border-radius: 8px; transition: all .2s; }
+.nav-back:hover { background: var(--light); color: var(--navy); }
+.enq-btn-nav { background: var(--cd-accent); color: var(--cd-dark); padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+.enq-btn-nav:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,200,83,.4); }
+
+/* HERO */
+.course-hero {
+  background: linear-gradient(135deg, #001a0e 0%, #003320 50%, #005a35 100%);
+  padding: 60px 5% 0;
+  position: relative; overflow: hidden; min-height: 460px;
+}
+.course-hero::before {
+  content: 'Cdr';
+  position: absolute; right: -20px; top: -50px;
+  font-size: 280px; font-weight: 900;
+  color: rgba(0,200,83,0.06);
+  font-family: var(--font-display); line-height: 1; pointer-events: none;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 380px; gap: 48px; max-width: 1200px; margin: auto; align-items: center; }
+.hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.badge-cat { background: var(--cd-accent); color: var(--cd-dark); font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px; text-transform: uppercase; letter-spacing: 1px; }
+.badge-iso { background: rgba(255,255,255,.12); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); }
+.hero-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 58px); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 16px; }
+.hero-title .highlight { color: var(--cd-accent); }
+.hero-desc { color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.8; margin-bottom: 28px; max-width: 500px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
+.stat-item { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--cd-accent); line-height: 1; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 3px; text-transform: uppercase; letter-spacing: .8px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary { background: var(--cd-accent); color: var(--cd-dark); padding: 14px 32px; border-radius: 10px; font-size: 14px; font-weight: 800; transition: all .2s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary:hover { background: var(--cd-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,200,83,.4); }
+.btn-outline { border: 2px solid rgba(255,255,255,.35); color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: all .2s; }
+.btn-outline:hover { background: rgba(255,255,255,.1); }
+
+/* HERO CARD */
+.hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; backdrop-filter: blur(12px); overflow: hidden; align-self: flex-end; }
+.hcard-img { width: 100%; height: 200px; background: linear-gradient(135deg, #001a0e, #004d29); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.hcard-img-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(0,200,83,.25) 0%, transparent 60%); }
+.cd-logo-big { font-family: var(--font-display); font-size: 68px; font-weight: 900; color: var(--cd-accent); position: relative; z-index: 2; text-shadow: 0 0 40px rgba(0,200,83,.5); text-align: center; line-height: 1; }
+.hcard-body { padding: 20px; }
+.hcard-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.hcard-price-label { font-size: 11px; color: rgba(255,255,255,.5); }
+.hcard-price { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: #fff; }
+.hcard-price span { font-size: 13px; color: rgba(255,255,255,.4); font-weight: 400; font-family: var(--font); }
+.hcard-tag { background: rgba(0,200,83,.2); color: var(--cd-accent); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.hcard-meta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.hcard-meta-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,.7); }
+.hcard-meta-icon { width: 28px; height: 28px; background: rgba(255,255,255,.08); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.hcard-enq { background: var(--cd-accent); color: var(--cd-dark); width: 100%; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 800; text-align: center; transition: all .2s; display: block; }
+.hcard-enq:hover { background: var(--cd-light); transform: translateY(-1px); }
+
+/* WAVE */
+.wave-sep { background: linear-gradient(135deg, #003320, #005a35); line-height: 0; }
+.wave-sep svg { display: block; }
+
+/* BREADCRUMB */
+.breadcrumb { background: var(--light); padding: 12px 5%; border-bottom: 1px solid var(--border); }
+.bc-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.bc-inner a { color: var(--navy); font-weight: 600; transition: color .2s; }
+.bc-inner a:hover { color: var(--red); }
+.bc-sep { color: #ccc; }
+.bc-current { color: var(--cd-accent); font-weight: 700; }
+
+/* MAIN LAYOUT */
+.course-main { max-width: 1200px; margin: 50px auto; padding: 0 5%; display: grid; grid-template-columns: 1fr 320px; gap: 40px; }
+
+/* SECTION HEADINGS */
+.sec-head { margin-bottom: 24px; }
+.sec-head h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; color: var(--navy); position: relative; padding-bottom: 12px; }
+.sec-head h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px; background: linear-gradient(90deg, var(--cd-accent), #00bfa5); border-radius: 2px; }
+
+/* ABOUT */
+.about-box { background: #f0fff4; border-radius: 16px; padding: 28px; margin-bottom: 32px; border-left: 4px solid var(--cd-accent); }
+.about-box p { font-size: 14.5px; color: #444; line-height: 1.85; }
+
+/* HIGHLIGHTS */
+.highlights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 36px; }
+.hl-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; align-items: flex-start; gap: 13px; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
+.hl-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,200,83,.12); }
+.hl-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.hl-card h4 { font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.hl-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* CURRICULUM */
+.curriculum-section { margin-bottom: 36px; }
+.module-item { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; transition: box-shadow .2s; }
+.module-item:hover { box-shadow: 0 4px 20px rgba(0,200,83,.1); }
+.module-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; background: #fff; transition: background .15s; }
+.module-header:hover { background: #f0fff4; }
+.module-header.open { background: linear-gradient(135deg, var(--cd-dark), var(--cd-mid)); }
+.module-header.open .mod-title { color: #fff; }
+.module-header.open .mod-count { color: rgba(255,255,255,.6); }
+.module-header.open .mod-arrow { color: var(--cd-accent); transform: rotate(180deg); }
+.mod-left { display: flex; align-items: center; gap: 12px; }
+.mod-num { width: 32px; height: 32px; background: linear-gradient(135deg, var(--cd-accent), #00bfa5); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--cd-dark); flex-shrink: 0; }
+.module-header.open .mod-num { background: rgba(0,200,83,.3); color: var(--cd-accent); }
+.mod-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+.mod-count { font-size: 12px; color: var(--muted); }
+.mod-arrow { font-size: 12px; color: var(--muted); transition: transform .3s; }
+.module-body { display: none; padding: 0 20px 16px; background: #f5fff8; border-top: 1px solid var(--border); }
+.module-body.open { display: block; }
+.topic-list { list-style: none; padding-top: 12px; }
+.topic-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #444; padding: 7px 0; border-bottom: 1px dashed #dcf0e0; }
+.topic-list li:last-child { border-bottom: none; }
+.topic-list li::before { content: '▸'; color: var(--cd-accent); font-size: 11px; flex-shrink: 0; }
+
+/* PROJECTS */
+.projects-section { margin-bottom: 36px; }
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.proj-card { border-radius: 14px; overflow: hidden; position: relative; min-height: 140px; cursor: pointer; transition: transform .25s; }
+.proj-card:hover { transform: scale(1.03); }
+.proj-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+.proj-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 50%); display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; }
+.proj-name { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.proj-tag { font-size: 10.5px; color: rgba(255,255,255,.65); }
+
+/* TOOLS */
+.tools-section { margin-bottom: 36px; }
+.tools-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool-pill { display: flex; align-items: center; gap: 7px; background: var(--light); border: 1px solid var(--border); border-radius: 99px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--navy); transition: all .2s; }
+.tool-pill:hover { background: #e8f5e9; border-color: var(--cd-accent); color: var(--cd-dark); }
+.tool-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* CAREER */
+.career-section { margin-bottom: 36px; }
+.career-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.career-card { background: linear-gradient(135deg, var(--cd-dark), var(--cd-mid)); border-radius: 14px; padding: 18px; color: #fff; transition: transform .2s; }
+.career-card:hover { transform: translateY(-3px); }
+.career-icon { font-size: 26px; margin-bottom: 8px; }
+.career-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+.career-card p { font-size: 11.5px; color: rgba(255,255,255,.6); line-height: 1.5; }
+.career-salary { display: inline-block; background: rgba(0,200,83,.2); color: var(--cd-accent); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-top: 8px; }
+
+/* CERT */
+.cert-section { margin-bottom: 36px; }
+.cert-card { background: linear-gradient(135deg, var(--navy), #2a2a5e); border-radius: 16px; padding: 24px; color: #fff; display: flex; align-items: center; gap: 20px; margin-bottom: 12px; }
+.cert-icon { width: 56px; height: 56px; background: rgba(255,255,255,.08); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+.cert-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.cert-info p { font-size: 12.5px; color: rgba(255,255,255,.6); line-height: 1.5; }
+.cert-badge { margin-left: auto; background: var(--gold); color: var(--navy); font-size: 10.5px; font-weight: 800; padding: 5px 12px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+
+/* COMPARISON TABLE */
+.compare-section { margin-bottom: 36px; }
+.compare-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.07); border: 1px solid var(--border); }
+.compare-table thead { background: linear-gradient(135deg, var(--cd-dark), var(--cd-mid)); }
+.compare-table thead th { padding: 14px 16px; font-size: 13px; font-weight: 700; color: #fff; text-align: left; }
+.compare-table tbody tr:nth-child(even) { background: #f5fff8; }
+.compare-table tbody tr:nth-child(odd) { background: #fff; }
+.compare-table tbody tr:hover { background: #e8f5e9; }
+.compare-table td { padding: 12px 16px; font-size: 13px; color: #444; border-bottom: 1px solid var(--border); }
+.compare-table td:first-child { font-weight: 600; color: var(--navy); }
+.check { color: var(--cd-accent); font-weight: 800; }
+.cross { color: #ccc; }
+
+/* SIDEBAR */
+.sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 20px; }
+.side-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+.side-card-head { background: linear-gradient(135deg, var(--cd-dark), var(--cd-mid)); padding: 20px; }
+.side-card-head h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.side-card-head p { font-size: 12px; color: rgba(255,255,255,.6); }
+.side-price { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--cd-accent); }
+.side-price-note { font-size: 11.5px; color: rgba(255,255,255,.5); font-family: var(--font); font-weight: 400; margin-left: 6px; }
+.side-body { padding: 20px; }
+.side-info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.side-info-list li { display: flex; align-items: center; gap: 11px; font-size: 13px; color: #444; }
+.side-info-icon { width: 34px; height: 34px; background: var(--light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.side-info-list li strong { color: var(--navy); }
+.side-enq-btn { width: 100%; background: var(--cd-accent); color: var(--cd-dark); padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 800; text-align: center; display: block; transition: all .2s; margin-bottom: 10px; }
+.side-enq-btn:hover { background: var(--cd-light); transform: translateY(-1px); }
+.side-call { width: 100%; border: 2px solid var(--navy); color: var(--navy); padding: 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-align: center; display: block; transition: all .2s; }
+.side-call:hover { background: var(--navy); color: #fff; }
+.side-modes { background: var(--light); border-radius: 12px; padding: 14px; margin-top: 14px; }
+.side-modes h5 { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.mode-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mode-chip { background: #fff; border: 1px solid var(--border); border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--navy); padding: 5px 13px; }
+
+/* MINI CARD */
+.mini-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+.mini-card h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.mini-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.mini-list li { font-size: 12.5px; color: #555; display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+.mini-list li::before { content: '✓'; color: var(--cd-accent); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+/* FAQ */
+.faq-section { margin-bottom: 36px; }
+.faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--navy); background: #fff; transition: background .15s; }
+.faq-q:hover { background: #f0fff4; }
+.faq-q.open { background: var(--cd-mid); color: #fff; }
+.faq-q .faq-arr { font-size: 16px; transition: transform .3s; flex-shrink: 0; margin-left: 10px; }
+.faq-q.open .faq-arr { transform: rotate(45deg); }
+.faq-a { display: none; padding: 14px 18px; font-size: 13px; color: #555; line-height: 1.75; background: #f5fff8; border-top: 1px solid var(--border); }
+.faq-a.open { display: block; }
+
+/* CONTACT FORM */
+.contact-wrap { background: linear-gradient(135deg, var(--cd-dark), var(--cd-mid)); border-radius: 20px; padding: 36px; margin-bottom: 20px; }
+.contact-wrap h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.contact-wrap p { color: rgba(255,255,255,.6); font-size: 13.5px; margin-bottom: 24px; }
+.cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cf-full { grid-column: 1 / -1; }
+.cf-grid input, .cf-grid select, .cf-grid textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.15); font-family: var(--font); font-size: 13.5px; color: #fff; background: rgba(255,255,255,.08); outline: none; transition: border-color .2s; }
+.cf-grid input::placeholder, .cf-grid textarea::placeholder { color: rgba(255,255,255,.4); }
+.cf-grid select { color: rgba(255,255,255,.7); }
+.cf-grid select option { background: var(--cd-dark); color: #fff; }
+.cf-grid input:focus, .cf-grid select:focus, .cf-grid textarea:focus { border-color: var(--cd-accent); }
+.cf-grid textarea { resize: vertical; min-height: 80px; }
+.cf-submit { background: var(--cd-accent); color: var(--cd-dark); padding: 13px 36px; border-radius: 10px; font-size: 14px; font-weight: 800; transition: all .2s; }
+.cf-submit:hover { background: var(--cd-light); transform: translateY(-1px); }
+
+/* FOOTER */
+footer { background: #060d2e; color: #b3bcf5; padding: 40px 5% 20px; }
+.footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 28px; }
+@media(max-width:900px){ .footer-inner { grid-template-columns: 1fr 1fr; } }
+@media(max-width:520px){ .footer-inner { grid-template-columns: 1fr; } }
+.footer-logo-text { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #fff; }
+.footer-brand p { font-size: 12.5px; line-height: 1.75; margin-top: 10px; color: #8a9acc; max-width: 260px; }
+footer h4 { font-size: 11px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 14px; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+footer ul li a { color: #8a9acc; font-size: 12.5px; transition: color .2s; }
+footer ul li a:hover { color: var(--gold); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #5a6a9a; }
+
+/* RESPONSIVE */
+@media(max-width:1000px){ .hero-grid { grid-template-columns: 1fr; } .hero-card { display: none; } .course-main { grid-template-columns: 1fr; } .sidebar { position: static; } }
+@media(max-width:700px){ .course-hero { padding: 40px 5% 0; } .highlights-grid { grid-template-columns: 1fr; } .projects-grid { grid-template-columns: 1fr; } .career-grid { grid-template-columns: 1fr; } .cf-grid { grid-template-columns: 1fr; } .cf-full { grid-column: 1; } .hero-stats { gap: 18px; } .cert-card { flex-direction: column; gap: 12px; } .cert-badge { margin-left: 0; } .compare-table { font-size: 12px; } }
+@media(max-width:480px){ .navbar { padding: 0 4%; } .logo-text { font-size: 20px; } .enq-btn-nav { font-size: 12px; padding: 8px 14px; } }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="about.html">About Us</a><a href="gallery.html">Gallery</a><a href="#">Blog</a><a href="#">Find Us</a>
+  </div>
+  <div class="topbar-right">
+    <span>☎ +91 98948 65423</span>
+    <a href="#"><span>✉ cadpointkumbakonam@gmail.com</span></a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="logo-text">CAD<span>POINT</span></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="index.html" class="nav-back">← Home</a>
+    <a href="#enquiry" class="enq-btn-nav" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Enquire Now</a>
+  </div>
+</nav>
+
+<section class="course-hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="badge-cat">Graphic Design</span>
+        <span class="badge-iso">🏅 ISO Certified</span>
+      </div>
+      <h1 class="hero-title"><span class="highlight">CorelDRAW</span><br>Graphics Suite<br>Mastery</h1>
+      <p class="hero-desc">Learn CorelDRAW — the preferred vector design software for printing, signage, and advertising industries. Master logo design, flex printing, banner design, and commercial artwork used daily by print shops across India.</p>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">48+</div><div class="stat-label">Hours Training</div></div>
+        <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Live Projects</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Job Support</div></div>
+        <div class="stat-item"><div class="stat-num">4.8★</div><div class="stat-label">Student Rating</div></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#enquiry" class="btn-primary" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Enroll Now →</a>
+        <a href="#curriculum" class="btn-outline">View Syllabus</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hcard-img">
+        <div class="hcard-img-bg"></div>
+        <div class="cd-logo-big"><img src="https://i.pinimg.com/736x/e6/14/13/e61413fe549792a1060bc33ee1c029e0.jpg" alt=""><br><span style="font-size:28px;color:rgba(0,200,83,.6);">Graphics Suite</span></div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-row">
+          <div>
+            <div class="hcard-price-label">Course Fee</div>
+            <div class="hcard-price">₹4,500 <span>/ onwards</span></div>
+          </div>
+          <span class="hcard-tag">EMI Available</span>
+        </div>
+        <div class="hcard-meta">
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">⏱</div> 48 Hours (2 months)</div>
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">📅</div> Flexible Batch Timings</div>
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">🎓</div> Certificate on Completion</div>
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">💼</div> 100% Placement Support</div>
+        </div>
+        <a href="#enquiry" class="hcard-enq" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Get Free Demo Class →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-sep">
+  <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="50">
+    <path d="M0,30 C360,0 1080,60 1440,20 L1440,0 L0,0 Z" fill="#005a35"/>
+    <path d="M0,40 C400,10 1000,70 1440,30 L1440,50 L0,50 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<div class="breadcrumb">
+  <div class="bc-inner">
+    <a href="index.html">Home</a><span class="bc-sep">›</span>
+    <a href="#">Graphic Design</a><span class="bc-sep">›</span>
+    <span class="bc-current">CorelDRAW</span>
+  </div>
+</div>
+
+<div class="course-main">
+  <div class="left-col">
+
+    <div class="sec-head reveal"><h2>About This Course</h2></div>
+    <div class="about-box reveal">
+      <p>CorelDRAW is the go-to software for the print and advertising industry in India, especially in cities like Kumbakonam, Thanjavur, and Trichy where print shops, flex printing centers, and signage businesses rely on it daily. This course teaches you everything from vector illustration to flex banner design, visiting card layout, offset printing artwork, and more. Whether you want a job in a print shop, flex center, or advertising agency — or start your own design business — this course is the perfect launchpad.</p>
+    </div>
+
+    <!-- WHY CORELDRAW STRIP -->
+    <div class="about-box reveal" style="background:#e8f5e9;border-color:#00c853;margin-bottom:20px;">
+      <p><strong>🏭 Why CorelDRAW is huge in Tamil Nadu's print industry:</strong> Almost every flex printing shop, offset printing press, visiting card maker, and signage company in Tamil Nadu uses CorelDRAW. Learning it opens direct doors to employment in local print businesses — no need to relocate!</p>
+    </div>
+
+    <div class="sec-head reveal"><h2>Course Highlights</h2></div>
+    <div class="highlights-grid">
+      <div class="hl-card reveal"><div class="hl-icon" style="background:#e8f5e9;">🖨</div><div><h4>Flex & Banner Printing</h4><p>Create large-format flex banners, hoardings, standees, and outdoor advertising artwork.</p></div></div>
+      <div class="hl-card reveal"><div class="hl-icon" style="background:#fff3e0;">🏷</div><div><h4>Logo & Visiting Card Design</h4><p>Design logos, visiting cards, letterheads, and corporate stationery for clients.</p></div></div>
+      <div class="hl-card reveal"><div class="hl-icon" style="background:#e3f2fd;">📰</div><div><h4>Newspaper & Magazine Ads</h4><p>Layout advertisement designs ready for newspaper, magazine, and tabloid publication.</p></div></div>
+      <div class="hl-card reveal"><div class="hl-icon" style="background:#fce4ec;">🎨</div><div><h4>Vector Illustration</h4><p>Create precise vector art using CorelDRAW's powerful Bezier and node editing tools.</p></div></div>
+      <div class="hl-card reveal"><div class="hl-icon" style="background:#f3e5f5;">📦</div><div><h4>Product Labels & Packaging</h4><p>Design stickers, product labels, and packaging artwork for print shops and clients.</p></div></div>
+      <div class="hl-card reveal"><div class="hl-icon" style="background:#e0f7fa;">🪧</div><div><h4>Signage & Branding</h4><p>Design shop boards, vehicle wraps, cut vinyl signage, and outdoor brand materials.</p></div></div>
+    </div>
+
+    <div class="sec-head reveal" id="curriculum"><h2>Course Curriculum</h2></div>
+    <div class="curriculum-section">
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">01</div><div class="mod-title">Introduction to CorelDRAW</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">6 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>CorelDRAW Interface & Workspace Setup</li>
+            <li>Toolbox Overview – Pick, Shape, Zoom, Text Tools</li>
+            <li>Document Setup, Page Size & Orientation</li>
+            <li>Drawing Basic Shapes: Rectangle, Ellipse, Polygon</li>
+            <li>Fill & Outline (Uniform Fill, Outline Pen)</li>
+            <li>File Formats: CDR, EPS, PDF, SVG, JPEG, PNG</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">02</div><div class="mod-title">Node Editing & Bezier Drawing</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">7 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Bezier Tool & Pen Tool – Drawing Paths</li>
+            <li>Shape Tool – Node Editing, Add/Delete Nodes</li>
+            <li>Smooth, Cusp & Symmetrical Nodes</li>
+            <li>Combine, Break Apart & Weld</li>
+            <li>Trim, Intersect & Simplify (Shaping Toolbar)</li>
+            <li>PowerClip – Placing Objects inside Shapes</li>
+            <li>Envelope & Distortion Effects</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">03</div><div class="mod-title">Colors, Fills & Effects</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">7 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Color Palettes & Custom Color Creation</li>
+            <li>Fountain Fill (Linear, Radial, Conical, Square)</li>
+            <li>Texture Fill, Pattern Fill & PostScript Fill</li>
+            <li>Mesh Fill Tool</li>
+            <li>Transparency & Blend Tool</li>
+            <li>Drop Shadow & Contour Effects</li>
+            <li>Extrude Tool – 3D Effects</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">04</div><div class="mod-title">Text & Typography</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">6 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Artistic Text vs Paragraph Text</li>
+            <li>Character & Paragraph Formatting</li>
+            <li>Text on Path (Circular & Custom Shape)</li>
+            <li>Convert Text to Curves</li>
+            <li>Tamil & English Bilingual Text Handling</li>
+            <li>Font Effects – Shadow, Outline, 3D Text</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">05</div><div class="mod-title">Logo & Visiting Card Design</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">7 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Logo Design Process in CorelDRAW</li>
+            <li>Visiting Card Layout (Standard Size, Bleed Setup)</li>
+            <li>Letterhead & Envelope Design</li>
+            <li>Company Profile / Brochure Layout</li>
+            <li>Flex Board & Shop Sign Design</li>
+            <li>Pamphlet & Handbill Design</li>
+            <li>Wedding / Event Card Design</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">06</div><div class="mod-title">Flex Printing & Banner Design</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">6 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Flex Print Size & Resolution Setup (72 DPI / 150 DPI)</li>
+            <li>Large Format Banner Layouts (2ft×4ft, 4ft×8ft, etc.)</li>
+            <li>Hoarding & Billboard Design</li>
+            <li>Standee & Roll-Up Banner Design</li>
+            <li>Backdrop & Stage Banner Design</li>
+            <li>Export for Flex Printing (TIFF, JPEG, PDF)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">07</div><div class="mod-title">Photo Editing with Photo-Paint</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">5 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Corel PHOTO-PAINT Interface Overview</li>
+            <li>Background Removal & Object Masking</li>
+            <li>Color Correction & Image Enhancement</li>
+            <li>Retouching Tools (Healing, Clone)</li>
+            <li>Combining Photo-Paint with CorelDRAW Workflow</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">08</div><div class="mod-title">Print Production & Job Readiness</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">5 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Print Setup: Bleed, Trim Marks & Colour Profiles</li>
+            <li>CMYK vs RGB for Print</li>
+            <li>Preparing Files for Offset & Digital Printing</li>
+            <li>Working in a Print Shop Environment</li>
+            <li>Client Work & Revision Workflow Tips</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Real-World Projects</h2></div>
+    <div class="projects-section">
+      <div class="projects-grid">
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#003320,#006640);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/1200x/b5/52/89/b55289e0bd5a14b06b341c45ecc3fcda.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Flex Banner Design</div><div class="proj-tag">Large Format Print</div></div>
+        </div>
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#1a1a3e,#3a2a6e);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/736x/4b/74/57/4b7457f82905b9561858174c06f7688e.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Logo & Visiting Card</div><div class="proj-tag">Brand Identity</div></div>
+        </div>
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#2d1200,#6b3000);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/1200x/bd/ce/8e/bdce8eb3615ee4f80db52098db960918.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Wedding Card Design</div><div class="proj-tag">Event Print Design</div></div>
+        </div>
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#003366,#0055aa);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/736x/98/52/a9/9852a9b8c14e5d4d6ced446809af3f49.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Newspaper Advertisement</div><div class="proj-tag">Print Ad Layout</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORELDRAW VS ILLUSTRATOR COMPARISON -->
+    <div class="sec-head reveal"><h2>CorelDRAW vs Adobe Illustrator</h2></div>
+    <div class="compare-section reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>CorelDRAW</th>
+            <th>Adobe Illustrator</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Best For</td><td>Print shops, flex, signage</td><td>Branding, digital design</td></tr>
+          <tr><td>Popular in Tamil Nadu Print Industry</td><td class="check">✓ Very Popular</td><td class="cross">✗ Less Common</td></tr>
+          <tr><td>Tamil Font Support</td><td class="check">✓ Excellent</td><td>⚡ Limited</td></tr>
+          <tr><td>Flex / Banner Printing</td><td class="check">✓ Industry Standard</td><td class="cross">✗ Rarely Used</td></tr>
+          <tr><td>Cost (License)</td><td class="check">✓ One-time purchase</td><td>✗ Subscription</td></tr>
+          <tr><td>Visiting Card / Pamphlet Design</td><td class="check">✓ Very Easy</td><td>⚡ Possible</td></tr>
+          <tr><td>Vector Illustration</td><td class="check">✓ Excellent</td><td class="check">✓ Industry Standard</td></tr>
+          <tr><td>Job Openings in Local Market</td><td class="check">✓ High Demand</td><td>⚡ Medium</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head reveal"><h2>Tools & Software Covered</h2></div>
+    <div class="tools-section reveal">
+      <div class="tools-wrap">
+        <div class="tool-pill"><div class="tool-dot" style="background:#00c853;"></div>CorelDRAW Graphics Suite</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#00bfa5;"></div>Corel PHOTO-PAINT</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#ff9a00;"></div>Corel Font Manager</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#4285f4;"></div>PDF Export (Print Ready)</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#9c27b0;"></div>CDR File Management</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#e91e63;"></div>Flex Print Export (TIFF/JPEG)</div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Career Opportunities</h2></div>
+    <div class="career-section">
+      <div class="career-grid">
+        <div class="career-card reveal"><div class="career-icon">🖨</div><h4>Flex / Print Shop Designer</h4><p>Work in banner printing, flex printing, and offset printing shops across Tamil Nadu.</p><span class="career-salary">₹12,000 – ₹25,000/mo</span></div>
+        <div class="career-card reveal"><div class="career-icon">🎨</div><h4>Advertising Designer</h4><p>Create print ads, hoardings, pamphlets, and campaigns for local businesses.</p><span class="career-salary">₹15,000 – ₹35,000/mo</span></div>
+        <div class="career-card reveal"><div class="career-icon">🏷</div><h4>Brand & Identity Designer</h4><p>Design logos, visiting cards, and brand materials for SMEs and startups.</p><span class="career-salary">₹14,000 – ₹30,000/mo</span></div>
+        <div class="career-card reveal"><div class="career-icon">💼</div><h4>Freelance Print Designer</h4><p>Take local design orders — visiting cards, banners, wedding cards, and more.</p><span class="career-salary">₹300 – ₹3,000/project</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Certifications You'll Earn</h2></div>
+    <div class="cert-section">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info"><h4>Cadpoint CorelDRAW Certificate</h4><p>ISO certified nationally recognised certificate on course completion. Accepted by print shops, design agencies, and employers across India.</p></div>
+        <span class="cert-badge">ISO Certified</span>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-info"><h4>Corel Certified Designer (Optional)</h4><p>Guidance to appear for Corel's official certification exam and add a recognized credential to your professional profile.</p></div>
+        <span class="cert-badge">Corel Official</span>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Frequently Asked Questions</h2></div>
+    <div class="faq-section">
+      <div class="faq-item reveal"><div class="faq-q" onclick="toggleFAQ(this)">Why should I learn CorelDRAW instead of Illustrator? <span class="faq-arr">+</span></div><div class="faq-a">In Tamil Nadu's print industry — especially in towns like Kumbakonam, Thanjavur, Trichy — CorelDRAW is the dominant software. Most flex printing shops, visiting card makers, and print centers use CorelDRAW. If you want immediate employment in local print businesses, CorelDRAW is the practical choice. Illustrator is more popular in metro-based agencies and branding studios.</div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="toggleFAQ(this)">Does CorelDRAW support Tamil fonts? <span class="faq-arr">+</span></div><div class="faq-a">Yes! CorelDRAW has excellent support for Tamil fonts (Bamini, TAU, Unicode Tamil, ISCII). We specifically train students on Tamil + English bilingual design — a critical skill for working in local print shops and advertising agencies in Tamil Nadu.</div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="toggleFAQ(this)">Can I get a job in a flex printing shop after this course? <span class="faq-arr">+</span></div><div class="faq-a">Absolutely! Flex printing shop designer is one of the most direct career paths after this course. There are thousands of flex and banner printing shops across Tamil Nadu that need CorelDRAW operators. Our placement team helps connect you with local employers.</div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="toggleFAQ(this)">Is it possible to take CorelDRAW + Photoshop combo? <span class="faq-arr">+</span></div><div class="faq-a">Yes! The CorelDRAW + Photoshop combo is popular for students targeting the print industry — CorelDRAW for vector layout and Photoshop for photo editing and retouching. We offer discounted combo fees. Ask our counsellors for details.</div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="toggleFAQ(this)">I am a working professional. Can I attend weekend or evening batches? <span class="faq-arr">+</span></div><div class="faq-a">Yes! We have Morning, Afternoon, Evening, and Weekend batches to fit any schedule. The course can be completed in 2 months at regular pace or faster with intensive batches. Online live class option is also available.</div></div>
+    </div>
+
+    <div id="enquiry" class="contact-wrap reveal">
+      <h2>Enroll / Enquire Now</h2>
+      <p>Fill in your details — our counsellor will contact you within 24 hours with free demo class details.</p>
+      <div class="cf-grid">
+        <input type="text" placeholder="Your Full Name" required>
+        <input type="tel" placeholder="Mobile Number" required>
+        <input type="email" placeholder="Email Address" class="cf-full">
+        <select class="cf-full">
+          <option value="">Preferred Learning Mode</option>
+          <option>In-Centre (Kumbakonam)</option><option>Online Live Classes</option><option>Hybrid Mode</option>
+        </select>
+        <select class="cf-full">
+          <option value="">Preferred Batch Timing</option>
+          <option>Morning (9 AM – 12 PM)</option><option>Afternoon (1 PM – 4 PM)</option><option>Evening (5 PM – 8 PM)</option><option>Weekend Batch</option>
+        </select>
+        <textarea placeholder="Any questions or comments? (optional)" class="cf-full"></textarea>
+        <button class="cf-submit cf-full" style="width:fit-content;">Get Free Demo →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sidebar">
+    <div class="side-card">
+      <div class="side-card-head">
+        <h3>CorelDRAW</h3>
+        <p>Graphic Design Course</p>
+        <div style="margin-top:12px;"><span class="side-price">₹4,500</span><span class="side-price-note">/ onwards</span></div>
+      </div>
+      <div class="side-body">
+        <ul class="side-info-list">
+          <li><div class="side-info-icon">⏱</div><div><strong>Duration:</strong> 48 Hours</div></li>
+          <li><div class="side-info-icon">📅</div><div><strong>Timeline:</strong> 2 Months</div></li>
+          <li><div class="side-info-icon">🎓</div><div><strong>Certificate:</strong> ISO Certified</div></li>
+          <li><div class="side-info-icon">📶</div><div><strong>Level:</strong> Beginner to Pro</div></li>
+          <li><div class="side-info-icon">🗣</div><div><strong>Language:</strong> Tamil + English</div></li>
+          <li><div class="side-info-icon">💳</div><div><strong>Payment:</strong> EMI Available</div></li>
+          <li><div class="side-info-icon">💼</div><div><strong>Placement:</strong> 100% Support</div></li>
+        </ul>
+        <a href="#enquiry" class="side-enq-btn" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Enroll Now →</a>
+        <a href="tel:+919894865423" class="side-call">☎ Call to Enquire</a>
+        <div class="side-modes">
+          <h5>Learning Modes</h5>
+          <div class="mode-chips">
+            <span class="mode-chip">🏛 In-Centre</span><span class="mode-chip">💻 Online</span><span class="mode-chip">🔀 Hybrid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h4><span>✅</span> Prerequisites</h4>
+      <ul class="mini-list">
+        <li>Basic computer knowledge</li><li>No design experience needed</li><li>Windows 10/11</li><li>Interest in print design</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4><span>🎁</span> What's Included</h4>
+      <ul class="mini-list">
+        <li>Study materials & notes</li><li>Practice CDR files & assets</li><li>12+ real project assignments</li><li>Recorded class access</li><li>ISO Course Certificate</li><li>Tamil font pack provided</li><li>Placement support</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4><span>🏭</span> Who Should Join?</h4>
+      <ul class="mini-list">
+        <li>Students targeting print jobs</li><li>Printing shop employees</li><li>Advertising & signage aspirants</li><li>Entrepreneurs wanting in-house design</li><li>Anyone wanting freelance print work</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4><span>📞</span> Contact Us</h4>
+      <ul class="mini-list" style="gap:6px;">
+        <li>+91 98948 65423</li><li>cadpointkumbakonam@gmail.com</li><li>Kumbakonam, Tamil Nadu</li>
+      </ul>
+      <a href="#enquiry" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;" style="display:block;margin-top:14px;background:var(--cd-accent);color:var(--cd-dark);text-align:center;padding:11px;border-radius:9px;font-weight:800;font-size:13px;">Get Free Counselling →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-text">CADPOINT</div>
+      <p>ISO Certified IT & ITES Training Institute. Empowering students with industry-aligned technology skills in Kumbakonam.</p>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+        <a href="tel:+919894865423" style="color:#b3bcf5;font-size:12.5px;">☎ +91 98948 65423</a>
+        <a href="mailto:cadpointkumbakonam@gmail.com" style="color:#b3bcf5;font-size:12.5px;">✉ cadpointkumbakonam@gmail.com</a>
+      </div>
+    </div>
+    <div><h4>Graphic Design</h4><ul><li><a href="photoshop.html">Adobe Photoshop</a></li><li><a href="illustrator.html">Adobe Illustrator</a></li><li><a href="#">CorelDRAW</a></li><li><a href="indesign.html">InDesign</a></li><li><a href="Premiere.html">Premiere Pro</a></li><li><a href="aftereffects.html">After Effects</a></li></ul></div>
+    <div><h4>Other Courses</h4><ul><li><a href="python.html">Python</a></li><li><a href="fullstack.html">Full Stack</a></li><li><a href="autocad-civil.html">AutoCAD Civil</a></li><li><a href="#">Tally Prime</a></li><li><a href="datascience.html">Data Science</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Gallery</a></li><li><a href="#">Placements</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Cadpoint Kumbakonam. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+function toggleModule(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  document.querySelectorAll('.module-header').forEach(h => { h.classList.remove('open'); h.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { header.classList.add('open'); body.classList.add('open'); }
+}
+function toggleFAQ(el) {
+  const ans = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { el.classList.add('open'); ans.classList.add('open'); }
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

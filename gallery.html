@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Cadpoint Kumbakonam</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e63312;
+  --dark: #0f0f1a;
+  --navy: #1a1a2e;
+  --gold: #f5a623;
+  --light: #f7f7fb;
+  --white: #fff;
+  --muted: #888;
+  --border: #e8e8ef;
+  --card-shadow: 0 4px 24px rgba(26,26,46,0.10);
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Rajdhani', sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: #fff; color: #222; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+
+/* TOP BAR */
+.topbar { background: var(--dark); padding: 7px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #aaa; flex-wrap: wrap; gap: 6px; }
+.topbar a { color: #aaa; transition: color .2s; }
+.topbar a:hover { color: var(--gold); }
+.topbar-left { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-right { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.topbar-right span { color: var(--gold); font-weight: 600; }
+@media (max-width: 600px) { .topbar { padding: 6px 4%; } .topbar-left { display: none; } .topbar-right { gap: 12px; font-size: 11px; } }
+
+/* NAVBAR */
+.navbar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+.logo img { height: 52px; width: auto; object-fit: contain; }
+.nav-links { display: flex; align-items: center; height: 72px; gap: 2px; }
+.nav-item { position: relative; height: 72px; display: flex; align-items: center; }
+.nav-item > a { display: flex; align-items: center; gap: 4px; height: 100%; padding: 0 13px; font-size: 13px; font-weight: 600; color: #333; white-space: nowrap; transition: color .2s; }
+.nav-item > a svg { width: 11px; height: 11px; transition: transform .2s; flex-shrink: 0; }
+.nav-item:hover > a { color: var(--red); }
+.nav-item:hover > a svg { transform: rotate(180deg); }
+.nav-item:hover .dropdown { display: flex; }
+.dropdown { display: none; position: absolute; top: 72px; left: 0; background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--red); box-shadow: 0 20px 60px rgba(0,0,0,.12); z-index: 9999; padding: 24px 28px; gap: 32px; min-width: 360px; animation: fadeDown .18s ease; }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+.drop-col { min-width: 180px; }
+.drop-col h4 { font-size: 10px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; padding-bottom: 7px; border-bottom: 1px dashed #eee; }
+.drop-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 13px; color: #333; border-radius: 8px; transition: background .15s, color .15s; margin-bottom: 2px; }
+.drop-link:hover { background: #fff5f3; color: var(--red); }
+.drop-icon-wrap { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+.di-purple{background:#f0edff;} .di-blue{background:#e8f0ff;} .di-green{background:#e8fff0;} .di-orange{background:#fff3e8;} .di-teal{background:#e8f8ff;} .di-pink{background:#ffe8f0;} .di-amber{background:#fffbe8;} .di-red{background:#ffe8e8;}
+.new-badge { background: var(--red); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 99px; margin-left: auto; white-space: nowrap; }
+.enq-btn { background: var(--red); color: #fff; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: transform .2s, box-shadow .2s; white-space: nowrap; flex-shrink: 0; }
+.enq-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(230,51,18,.35); }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2.5px; background: var(--dark); border-radius: 2px; transition: all .3s; }
+.cat-li { padding: 8px 12px; font-size: 13px; color: #555; cursor: pointer; border-radius: 7px; transition: background .15s, color .15s; margin-bottom: 2px; list-style: none; }
+.cat-li:hover { background: #fff5f3; color: var(--red); }
+.cat-li.active { color: var(--red); font-weight: 700; background: #fff5f3; }
+
+/* MOBILE DRAWER */
+.drawer-overlay { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.5); }
+.drawer-overlay.open { display: block; }
+.drawer { position: absolute; top: 0; right: 0; width: min(320px, 88vw); height: 100%; background: #fff; overflow-y: auto; transform: translateX(100%); transition: transform .32s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; }
+.drawer-overlay.open .drawer { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 1; }
+.drawer-head img { height: 40px; width: auto; }
+.drawer-close { width: 34px; height: 34px; border-radius: 8px; background: #f4f4f8; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--dark); }
+.drawer-body { padding: 12px 16px 24px; flex: 1; }
+.drawer-group { margin-bottom: 4px; }
+.drawer-label { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: #333; cursor: pointer; transition: background .15s; }
+.drawer-label:hover { background: #fff5f3; color: var(--red); }
+.drawer-label .arr { font-size: 12px; transition: transform .2s; }
+.drawer-label.open-acc .arr { transform: rotate(180deg); }
+.drawer-acc { display: none; padding: 4px 8px 8px 20px; border-left: 2px solid #f0f0f8; margin-left: 14px; }
+.drawer-acc.open { display: block; }
+.drawer-acc a { display: block; padding: 8px 10px; font-size: 13px; color: #555; border-radius: 7px; transition: background .15s; }
+.drawer-acc a:hover { background: #fff5f3; color: var(--red); }
+.drawer-enq { display: block; margin: 16px 0; background: var(--red); color: #fff; text-align: center; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+@media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } .enq-btn { display: none; } }
+
+/* PAGE HERO */
+.page-hero {
+  background: linear-gradient(135deg, #0d0d2e 0%, #1a1a4e 60%, #2d1a4e 100%);
+  padding: 60px 5% 50px;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(230,51,18,.12) 0%, transparent 60%);
+}
+.page-hero-inner { max-width: 900px; margin: auto; position: relative; z-index: 2; }
+.page-breadcrumb { font-size: 12px; color: rgba(255,255,255,.45); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+.page-breadcrumb a { color: var(--gold); }
+.page-breadcrumb span { color: rgba(255,255,255,.3); }
+.page-hero h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 52px); font-weight: 800; color: #fff; line-height: 1.12; margin-bottom: 14px; }
+.page-hero h1 .accent { color: var(--gold); }
+.page-hero p { color: rgba(255,255,255,.6); font-size: 15px; max-width: 520px; line-height: 1.75; }
+.hero-deco { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 120px; opacity: .05; line-height: 1; pointer-events: none; }
+
+/* FILTER BAR */
+.filter-bar { background: #fff; border-bottom: 1px solid var(--border); padding: 18px 5%; position: sticky; top: 72px; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+.filter-inner { max-width: 1240px; margin: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.filter-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+.filter-btn { padding: 7px 16px; border-radius: 30px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: #fff; color: #555; transition: all .2s; }
+.filter-btn:hover { border-color: var(--red); color: var(--red); background: #fff5f3; }
+.filter-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+@media (max-width: 600px) { .filter-bar { padding: 14px 4%; top: 72px; } .filter-btn { font-size: 11.5px; padding: 6px 13px; } }
+
+/* GALLERY SECTION */
+.gallery-section { padding: 44px 5%; background: var(--light); }
+.gallery-inner { max-width: 1240px; margin: auto; }
+
+/* MASONRY GRID */
+.masonry {
+  columns: 4;
+  column-gap: 14px;
+}
+@media (max-width: 1100px) { .masonry { columns: 3; } }
+@media (max-width: 720px)  { .masonry { columns: 2; column-gap: 10px; } }
+@media (max-width: 420px)  { .masonry { columns: 2; column-gap: 8px; } }
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+@media (max-width: 720px) { .gallery-item { margin-bottom: 10px; border-radius: 10px; } }
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.gallery-item:hover img { transform: scale(1.05); }
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15,15,26,.75) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity .3s;
+  display: flex; align-items: flex-end;
+  padding: 14px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.overlay-tag { background: var(--red); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: .8px; }
+.overlay-title { color: #fff; font-size: 12.5px; font-weight: 600; margin-top: 5px; line-height: 1.4; }
+.zoom-icon {
+  position: absolute; top: 10px; right: 10px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,.9); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; opacity: 0; transition: opacity .3s; color: var(--navy);
+}
+.gallery-item:hover .zoom-icon { opacity: 1; }
+
+/* SECTION DIVIDERS */
+.gallery-section-head { margin: 36px 0 18px; display: flex; align-items: center; gap: 14px; }
+.gallery-section-head h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.gallery-section-head .line { flex: 1; height: 2px; background: linear-gradient(90deg, var(--border), transparent); border-radius: 1px; }
+.gallery-section-head .count-badge { background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+
+/* LIGHTBOX */
+.lightbox {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,10,20,.92); z-index: 9999;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+}
+.lightbox.open { display: flex; }
+.lightbox-content {
+  position: relative; max-width: 90vw; max-height: 88vh;
+  animation: lbIn .25s ease;
+}
+@keyframes lbIn { from { opacity:0; transform: scale(.93); } to { opacity:1; transform: scale(1); } }
+.lightbox-content img {
+  max-width: 90vw; max-height: 82vh;
+  object-fit: contain; border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+}
+.lb-close {
+  position: absolute; top: -16px; right: -16px;
+  width: 40px; height: 40px;
+  background: var(--red); color: #fff;
+  border-radius: 50%; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 2; transition: transform .2s;
+}
+.lb-close:hover { transform: rotate(90deg); }
+.lb-caption {
+  text-align: center; margin-top: 12px;
+  color: rgba(255,255,255,.65); font-size: 13px;
+}
+.lb-caption strong { color: #fff; }
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.15); color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; cursor: pointer;
+  transition: background .2s; z-index: 3;
+}
+.lb-nav:hover { background: rgba(255,255,255,.28); }
+.lb-nav.prev { left: -60px; }
+.lb-nav.next { right: -60px; }
+@media (max-width: 600px) { .lb-nav.prev { left: -46px; } .lb-nav.next { right: -46px; } }
+
+/* STATS STRIP */
+.stats-strip { background: var(--navy); padding: 32px 5%; }
+.stats-inner { max-width: 1000px; margin: auto; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 800; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 5px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+@media (max-width: 600px) { .stats-inner { gap: 28px; } }
+
+/* MARQUEE */
+.marquee-wrap { background: rgb(255, 123, 0); padding: 14px 0; overflow: hidden; }
+.marquee-track { display: flex; gap: 40px; animation: marqueeScroll 22s linear infinite; white-space: nowrap; }
+.marquee-item { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 2px; flex-shrink: 0; }
+.marquee-item span { color: white; margin-right: 8px; }
+@keyframes marqueeScroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* FOOTER */
+footer { background: #060d2e; color: #b3bcf5; padding: 50px 5% 20px; }
+.footer-inner { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+@media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; } }
+@media (max-width: 520px) { .footer-inner { grid-template-columns: 1fr; gap: 24px; } }
+.footer-logo-text { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #fff; }
+.footer-brand p { font-size: 12.5px; line-height: 1.75; margin-top: 10px; color: #8a9acc; max-width: 270px; }
+.footer-contact { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.footer-contact a { color: #b3bcf5; font-size: 12.5px; display: flex; align-items: center; gap: 7px; transition: color .2s; }
+.footer-contact a:hover { color: var(--gold); }
+footer h4 { font-size: 12px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 14px; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+footer ul li a { color: #8a9acc; font-size: 12.5px; transition: color .2s; }
+footer ul li a:hover { color: var(--gold); }
+.footer-bottom { max-width: 1240px; margin: 0 auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #5a6a9a; }
+@media (max-width: 520px) { .footer-bottom { flex-direction: column; text-align: center; } }
+
+/* ANIM */
+.anim-item { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+.anim-item.visible { opacity: 1; transform: translateY(0); }
+
+/* EMPTY STATE */
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty-state p { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="about.html">About Us</a>
+    <a href="gallery.html" style="color:var(--gold);">Gallery</a>
+    <a href="#">Blog</a>
+    <a href="#">Find Us</a>
+  </div>
+  <div class="topbar-right">
+    <span>☎ +91 98948 65423</span>
+    <a href="#"><span>✉ cadpointkumbakonam@gmail.com</span></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <img src="images/cadpoint kumbakonam logo (1).png" alt="Cadpoint Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span style="display:none;font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--navy)">CADPOINT</span>
+  </a>
+  <div class="nav-links">
+    <div class="nav-item">
+      <a href="#">Graphic Design <svg viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></a>
+      <div class="dropdown" style="min-width:320px;">
+        <div class="drop-col">
+          <h4>Design Courses</h4>
+          <a href="photoshop.html" class="drop-link">Adobe Photoshop</a>
+          <a href="illustrator.html" class="drop-link">Adobe Illustrator</a>
+          <a href="coreldraw.html" class="drop-link">CorelDRAW</a>
+          <a href="indesign.html" class="drop-link">InDesign & Page Layout</a>
+          <a href="Premiere.html" class="drop-link">Adobe Premiere Pro <span class="new-badge">NEW</span></a>
+          <a href="aftereffects.html" class="drop-link">After Effects <span class="new-badge">NEW</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Programming <svg viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></a>
+      <div class="dropdown" style="min-width:460px;">
+        <div class="drop-col">
+          <h4>Software & Web</h4>
+          <a href="python.html" class="drop-link">Python Programming</a>
+          <a href="fullstack.html" class="drop-link">Full Stack Development</a>
+          <a href="webdesign.html" class="drop-link">Web Design (HTML/CSS/JS)</a>
+          <a href="java.html" class="drop-link">Java Development</a>
+        </div>
+        <div class="drop-col">
+          <h4>Emerging Tech</h4>
+          <a href="Aiml.html" class="drop-link">AI & Machine Learning <span class="new-badge">NEW</span></a>
+          <a href="datascience.html" class="drop-link">Data Science <span class="new-badge">NEW</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Engineering <svg viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></a>
+      <div class="dropdown" style="min-width:460px;">
+        <div class="drop-col">
+          <h4>CAD / Design</h4>
+          <a href="autocad-civil.html" class="drop-link">AutoCAD Civil</a>
+          <a href="autocad-mech.html" class="drop-link">AutoCAD Mechanical</a>
+          <a href="#" class="drop-link">AutoCAD Electrical (EEE)</a>
+          <a href="#" class="drop-link">SolidWorks</a>
+        </div>
+        <div class="drop-col">
+          <h4>Simulation</h4>
+          <a href="#" class="drop-link">STAAD Pro (Structural)</a>
+          <a href="#" class="drop-link">ANSYS (Mechanical)</a>
+          <a href="#" class="drop-link">MATLAB / ETAP (EEE)</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Commerce <svg viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></a>
+      <div class="dropdown" style="min-width:300px;">
+        <div class="drop-col">
+          <h4>Accounting & Finance</h4>
+          <a href="#" class="drop-link">Tally Prime with GST</a>
+          <a href="#" class="drop-link">Financial Accounting</a>
+          <a href="#" class="drop-link">MS Excel (Advanced)</a>
+          <a href="#" class="drop-link">GST & Taxation</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item"><a href="gallery.html" style="color:var(--red);">Gallery</a></div>
+    <div class="nav-item"><a href="index.html#contact-section">Contact</a></div>
+  </div>
+  <button class="enq-btn" onclick="window.location='index.html#contact-section'">Enquire Now</button>
+  <div class="hamburger" id="hamburgerBtn" onclick="openDrawer()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawerOutside(event)">
+  <div class="drawer">
+    <div class="drawer-head">
+      <img src="images/cadpoint kumbakonam logo (1).png" alt="Cadpoint" onerror="this.style.display='none'">
+      <div class="drawer-close" onclick="closeDrawer()">✕</div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-gd')">▶ Graphic Design <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-gd">
+          <a href="photoshop.html">Adobe Photoshop</a>
+          <a href="illustrator.html">Adobe Illustrator</a>
+          <a href="#">CorelDRAW</a>
+          <a href="indesign.html">InDesign & Page Layout</a>
+          <a href="Premiere.html">Adobe Premiere Pro</a>
+          <a href="aftereffects.html">After Effects</a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-prog')">▶ Programming <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-prog">
+          <a href="python.html">Python Programming</a>
+          <a href="fullstack.html">Full Stack Development</a>
+          <a href="webdesign.html">Web Design</a>
+          <a href="java.html">Java Development</a>
+          <a href="Aiml.html">AI & Machine Learning</a>
+          <a href="datascience.html">Data Science</a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-eng')">▶ Engineering <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-eng">
+          <a href="autocad-civil.html">AutoCAD Civil</a>
+          <a href="autocad-mech.html">AutoCAD Mechanical</a>
+          <a href="#">SolidWorks</a>
+          <a href="#">STAAD Pro</a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-comm')">▶ Commerce <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-comm">
+          <a href="#">Tally Prime with GST</a>
+          <a href="#">MS Excel (Advanced)</a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="window.location='index.html#contact-section';closeDrawer()">☎ Contact</div>
+      </div>
+      <a class="drawer-enq" href="index.html#contact-section">Enquire Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Gallery</span>
+    </div>
+    <h1>Our <span class="accent">Gallery</span></h1>
+    <p>A glimpse into life at Cadpoint — classrooms, workshops, events, student projects and placement celebrations.</p>
+  </div>
+  <div class="hero-deco">📸</div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">5000+</div>
+      <div class="stat-label">Students Trained</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Centres Across TN</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Courses Offered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Placement Guidance</div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterGallery('all',this)">All Photos</button>
+    <button class="filter-btn" onclick="filterGallery('classroom',this)">Classrooms</button>
+    <button class="filter-btn" onclick="filterGallery('workshop',this)">Workshops</button>
+    <button class="filter-btn" onclick="filterGallery('event',this)">Events</button>
+    <button class="filter-btn" onclick="filterGallery('placement',this)">Placements</button>
+    <button class="filter-btn" onclick="filterGallery('certificate',this)">Certificates</button>
+  </div>
+</div>
+
+<!-- GALLERY SECTION -->
+<div class="gallery-section">
+  <div class="gallery-inner">
+
+    <!-- CLASSROOMS -->
+    <div class="gallery-section-head anim-item" data-section="classroom">
+      <h3>🖥️ Classrooms & Labs</h3>
+      <div class="line"></div>
+      <span class="count-badge">6 Photos</span>
+    </div>
+    <div class="masonry" id="galleryGrid">
+
+      <!-- Classroom items -->
+      <div class="gallery-item anim-item" data-cat="classroom" onclick="openLightbox(0)">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80" alt="Computer Lab" style="height:200px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Classroom</div>
+            <div class="overlay-title">Modern Computer Lab</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="classroom" onclick="openLightbox(1)">
+        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=80" alt="Training Session" style="height:260px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Classroom</div>
+            <div class="overlay-title">Live Training Session</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="classroom" onclick="openLightbox(2)">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80" alt="Students Learning" style="height:220px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Classroom</div>
+            <div class="overlay-title">Students in Action</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="classroom" onclick="openLightbox(3)">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="Group Study" style="height:180px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Classroom</div>
+            <div class="overlay-title">Collaborative Learning</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="classroom" onclick="openLightbox(4)">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=80" alt="Instructor Teaching" style="height:240px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Classroom</div>
+            <div class="overlay-title">Expert Instructor Session</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="classroom" onclick="openLightbox(5)">
+        <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=600&q=80" alt="Programming Class" style="height:200px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Classroom</div>
+            <div class="overlay-title">Programming Practical Class</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <!-- WORKSHOP section head inline -->
+    </div><!-- end masonry 1 -->
+
+    <div class="gallery-section-head anim-item" data-section="workshop">
+      <h3>🛠️ Workshops & Seminars</h3>
+      <div class="line"></div>
+      <span class="count-badge">6 Photos</span>
+    </div>
+    <div class="masonry">
+
+      <div class="gallery-item anim-item" data-cat="workshop" onclick="openLightbox(6)">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Workshop" style="height:240px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Workshop</div>
+            <div class="overlay-title">Industry Workshop Day</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="workshop" onclick="openLightbox(7)">
+        <img src="https://images.unsplash.com/photo-1559223607-a43c990c692c?w=600&q=80" alt="Seminar" style="height:200px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Workshop</div>
+            <div class="overlay-title">Tech Seminar 2024</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="workshop" onclick="openLightbox(8)">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" alt="Lecture" style="height:260px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Workshop</div>
+            <div class="overlay-title">Guest Lecturer Session</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="workshop" onclick="openLightbox(9)">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80" alt="Team Discussion" style="height:210px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Workshop</div>
+            <div class="overlay-title">Group Project Review</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="workshop" onclick="openLightbox(10)">
+        <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?w=600&q=80" alt="Hands-on Training" style="height:190px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Workshop</div>
+            <div class="overlay-title">Hands-on Practical Training</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="workshop" onclick="openLightbox(11)">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="Meta Words Event" style="height:230px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Workshop</div>
+            <div class="overlay-title">Meta Words Webinar</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+    </div>
+
+    <!-- EVENTS -->
+    <div class="gallery-section-head anim-item" data-section="event">
+      <h3>🎉 Events & Celebrations</h3>
+      <div class="line"></div>
+      <span class="count-badge">4 Photos</span>
+    </div>
+    <div class="masonry">
+
+      <div class="gallery-item anim-item" data-cat="event" onclick="openLightbox(12)">
+        <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&q=80" alt="Inauguration" style="height:220px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Event</div>
+            <div class="overlay-title">Annual Day Celebration</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="event" onclick="openLightbox(13)">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80" alt="Award Ceremony" style="height:200px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Event</div>
+            <div class="overlay-title">Award Ceremony Night</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="event" onclick="openLightbox(14)">
+        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80" alt="Conference" style="height:250px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Event</div>
+            <div class="overlay-title">Annual Tech Conference</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="event" onclick="openLightbox(15)">
+        <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=80" alt="Felicitation" style="height:210px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Event</div>
+            <div class="overlay-title">Student Felicitation Ceremony</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+    </div>
+
+    <!-- PLACEMENTS -->
+    <div class="gallery-section-head anim-item" data-section="placement">
+      <h3>💼 Placement Celebrations</h3>
+      <div class="line"></div>
+      <span class="count-badge">4 Photos</span>
+    </div>
+    <div class="masonry">
+
+      <div class="gallery-item anim-item" data-cat="placement" onclick="openLightbox(16)">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80" alt="Placement" style="height:230px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Placement</div>
+            <div class="overlay-title">Job Placement Drive 2024</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="placement" onclick="openLightbox(17)">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Interview" style="height:200px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Placement</div>
+            <div class="overlay-title">Campus Interview Session</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="placement" onclick="openLightbox(18)">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Team Success" style="height:250px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Placement</div>
+            <div class="overlay-title">Batch Placed at Top MNC</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="placement" onclick="openLightbox(19)">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Offer Letter" style="height:210px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Placement</div>
+            <div class="overlay-title">Offer Letter Distribution</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="gallery-section-head anim-item" data-section="certificate">
+      <h3>🏅 Certificate Distribution</h3>
+      <div class="line"></div>
+      <span class="count-badge">4 Photos</span>
+    </div>
+    <div class="masonry">
+
+      <div class="gallery-item anim-item" data-cat="certificate" onclick="openLightbox(20)">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80" alt="Certificate" style="height:230px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Certificate</div>
+            <div class="overlay-title">ISO Certified Award Day</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="certificate" onclick="openLightbox(21)">
+        <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=600&q=80" alt="Graduation" style="height:210px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Certificate</div>
+            <div class="overlay-title">Course Completion Ceremony</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="certificate" onclick="openLightbox(22)">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="School Award" style="height:250px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Certificate</div>
+            <div class="overlay-title">Best Student Award</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item anim-item" data-cat="certificate" onclick="openLightbox(23)">
+        <img src="https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=600&q=80" alt="Proud Students" style="height:200px;object-fit:cover;">
+        <div class="gallery-overlay">
+          <div>
+            <div class="overlay-tag">Certificate</div>
+            <div class="overlay-title">Proud Graduates 2024</div>
+          </div>
+        </div>
+        <div class="zoom-icon">🔍</div>
+      </div>
+
+    </div>
+
+  </div><!-- /gallery-inner -->
+</div><!-- /gallery-section -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+  <div class="lightbox-content">
+    <div class="lb-close" onclick="closeLightbox()">✕</div>
+    <button class="lb-nav prev" onclick="lbNav(-1)">‹</button>
+    <button class="lb-nav next" onclick="lbNav(1)">›</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-caption"><strong id="lbTitle"></strong> — <span id="lbCat"></span></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span>★</span>ISO CERTIFIED</span>
+    <span class="marquee-item"><span>★</span>NASSCOM PARTNER</span>
+    <span class="marquee-item"><span>★</span>5000+ STUDENTS</span>
+    <span class="marquee-item"><span>★</span>PLACEMENT GUIDANCE</span>
+    <span class="marquee-item"><span>★</span>AFFORDABLE FEES</span>
+    <span class="marquee-item"><span>★</span>HYBRID LEARNING</span>
+    <span class="marquee-item"><span>★</span>ISO CERTIFIED</span>
+    <span class="marquee-item"><span>★</span>NASSCOM PARTNER</span>
+    <span class="marquee-item"><span>★</span>5000+ STUDENTS</span>
+    <span class="marquee-item"><span>★</span>PLACEMENT GUIDANCE</span>
+    <span class="marquee-item"><span>★</span>AFFORDABLE FEES</span>
+    <span class="marquee-item"><span>★</span>HYBRID LEARNING</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-text">CADPOINT</div>
+      <p>ISO Certified IT & ITES Training Institute. Innovate. Learn. Lead. Empowering students with industry-aligned technology skills.</p>
+      <div class="footer-contact">
+        <a href="tel:+919894865423">☎ +91 98948 65423</a>
+        <a href="mailto:cadpointkumbakonam@gmail.com">✉ cadpointkumbakonam@gmail.com</a>
+        <a href="#">📍 Locate Us – Kumbakonam</a>
+      </div>
+    </div>
+    <div>
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">Post Graduate Certificates</a></li>
+        <li><a href="#">Master Certifications</a></li>
+        <li><a href="#">Software Development</a></li>
+        <li><a href="#">Industrial Automation</a></li>
+        <li><a href="#">Electronic Design</a></li>
+        <li><a href="#">Special Programs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="index.html#contact-section">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Students</h4>
+      <ul>
+        <li><a href="#">Student Login</a></li>
+        <li><a href="#">Student Corner</a></li>
+        <li><a href="#">Career Support</a></li>
+        <li><a href="#">Placements Guidance</a></li>
+        <li><a href="#">Locate Centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Cadpoint Kumbakonam. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service · Sitemap</span>
+  </div>
+</footer>
+
+<script>
+/* ─── DRAWER ─── */
+function openDrawer() { document.getElementById('drawerOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeDrawer() { document.getElementById('drawerOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+function closeDrawerOutside(e) { if (e.target === document.getElementById('drawerOverlay')) closeDrawer(); }
+function toggleAcc(label, id) {
+  const acc = document.getElementById(id);
+  const isOpen = acc.classList.contains('open');
+  document.querySelectorAll('.drawer-acc').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.drawer-label').forEach(l => l.classList.remove('open-acc'));
+  if (!isOpen) { acc.classList.add('open'); label.classList.add('open-acc'); }
+}
+
+/* ─── GALLERY DATA ─── */
+const galleryData = [
+  { src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=90', title: 'Modern Computer Lab', cat: 'Classroom' },
+  { src: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=1200&q=90', title: 'Live Training Session', cat: 'Classroom' },
+  { src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=90', title: 'Students in Action', cat: 'Classroom' },
+  { src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=90', title: 'Collaborative Learning', cat: 'Classroom' },
+  { src: 'https://images.unsplash.com/photo-1588072432836-e10032774350?w=1200&q=90', title: 'Expert Instructor Session', cat: 'Classroom' },
+  { src: 'https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=1200&q=90', title: 'Programming Practical Class', cat: 'Classroom' },
+  { src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=90', title: 'Industry Workshop Day', cat: 'Workshop' },
+  { src: 'https://images.unsplash.com/photo-1559223607-a43c990c692c?w=1200&q=90', title: 'Tech Seminar 2024', cat: 'Workshop' },
+  { src: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=90', title: 'Guest Lecturer Session', cat: 'Workshop' },
+  { src: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=90', title: 'Group Project Review', cat: 'Workshop' },
+  { src: 'https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?w=1200&q=90', title: 'Hands-on Practical Training', cat: 'Workshop' },
+  { src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=90', title: 'Meta Words Webinar', cat: 'Workshop' },
+  { src: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1200&q=90', title: 'Annual Day Celebration', cat: 'Event' },
+  { src: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&q=90', title: 'Award Ceremony Night', cat: 'Event' },
+  { src: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200&q=90', title: 'Annual Tech Conference', cat: 'Event' },
+  { src: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1200&q=90', title: 'Student Felicitation Ceremony', cat: 'Event' },
+  { src: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=90', title: 'Job Placement Drive 2024', cat: 'Placement' },
+  { src: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=90', title: 'Campus Interview Session', cat: 'Placement' },
+  { src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=90', title: 'Batch Placed at Top MNC', cat: 'Placement' },
+  { src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=90', title: 'Offer Letter Distribution', cat: 'Placement' },
+  { src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=90', title: 'ISO Certified Award Day', cat: 'Certificate' },
+  { src: 'https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=1200&q=90', title: 'Course Completion Ceremony', cat: 'Certificate' },
+  { src: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&q=90', title: 'Best Student Award', cat: 'Certificate' },
+  { src: 'https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=1200&q=90', title: 'Proud Graduates 2024', cat: 'Certificate' },
+];
+
+/* ─── LIGHTBOX ─── */
+let lbIdx = 0;
+let visibleItems = [];
+
+function buildVisibleList() {
+  visibleItems = [];
+  document.querySelectorAll('.gallery-item').forEach((el, i) => {
+    if (el.style.display !== 'none') visibleItems.push(i);
+  });
+}
+
+function openLightbox(idx) {
+  buildVisibleList();
+  lbIdx = idx;
+  showLbItem(idx);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLbItem(idx) {
+  const d = galleryData[idx];
+  document.getElementById('lbImg').src = d.src;
+  document.getElementById('lbTitle').textContent = d.title;
+  document.getElementById('lbCat').textContent = d.cat;
+  lbIdx = idx;
+}
+
+function lbNav(dir) {
+  const pos = visibleItems.indexOf(lbIdx);
+  const next = (pos + dir + visibleItems.length) % visibleItems.length;
+  showLbItem(visibleItems[next]);
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeLightboxOutside(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+}
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'Escape') closeLightbox();
+});
+
+/* ─── FILTER ─── */
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const items = document.querySelectorAll('.gallery-item');
+  const heads = document.querySelectorAll('[data-section]');
+
+  items.forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+
+  heads.forEach(head => {
+    if (cat === 'all' || head.dataset.section === cat) {
+      head.style.display = 'flex';
+    } else {
+      head.style.display = 'none';
+    }
+  });
+}
+
+/* ─── SCROLL REVEAL ─── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.anim-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

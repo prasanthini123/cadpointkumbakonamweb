@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adobe Illustrator Course – Cadpoint Kumbakonam</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e63312;
+  --dark: #0f0f1a;
+  --navy: #1a1a2e;
+  --gold: #f5a623;
+  --light: #f7f7fb;
+  --white: #fff;
+  --muted: #888;
+  --border: #e8e8ef;
+  --ai-orange: #ff9a00;
+  --ai-dark: #2d1a00;
+  --ai-mid: #4a2e00;
+  --ai-accent: #ffb833;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Rajdhani', sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: #fff; color: #222; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+
+.topbar { background: var(--dark); padding: 7px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #aaa; flex-wrap: wrap; gap: 6px; }
+.topbar a { color: #aaa; transition: color .2s; }
+.topbar a:hover { color: var(--gold); }
+.topbar-left { display: flex; gap: 20px; }
+.topbar-right { display: flex; gap: 18px; align-items: center; }
+.topbar-right span { color: var(--gold); font-weight: 600; }
+@media(max-width:600px){ .topbar-left{display:none;} }
+
+.navbar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+.logo-text { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--navy); }
+.logo-text span { color: var(--red); }
+.nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #555; padding: 8px 16px; border: 1.5px solid var(--border); border-radius: 8px; transition: all .2s; }
+.nav-back:hover { background: var(--light); color: var(--navy); }
+.enq-btn-nav { background: var(--red); color: #fff; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+.enq-btn-nav:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(230,51,18,.35); }
+
+.course-hero {
+  background: linear-gradient(135deg, #2d1a00 0%, #4a2e00 50%, #6b4200 100%);
+  padding: 60px 5% 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+}
+.course-hero::before {
+  content: 'Ai';
+  position: absolute;
+  right: -30px; top: -40px;
+  font-size: 340px;
+  font-weight: 900;
+  color: rgba(255,154,0,0.06);
+  font-family: var(--font-display);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 380px; gap: 48px; max-width: 1200px; margin: auto; align-items: center; }
+.hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.badge-cat { background: var(--ai-orange); color: var(--ai-dark); font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px; text-transform: uppercase; letter-spacing: 1px; }
+.badge-iso { background: rgba(255,255,255,.12); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); }
+.hero-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 58px); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 16px; }
+.hero-title .highlight { color: var(--ai-accent); }
+.hero-desc { color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.8; margin-bottom: 28px; max-width: 500px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
+.stat-item { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--ai-accent); line-height: 1; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 3px; text-transform: uppercase; letter-spacing: .8px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary { background: var(--ai-orange); color: var(--ai-dark); padding: 14px 32px; border-radius: 10px; font-size: 14px; font-weight: 800; transition: all .2s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary:hover { background: var(--ai-accent); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,154,0,.4); }
+.btn-outline { border: 2px solid rgba(255,255,255,.35); color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: all .2s; }
+.btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+
+.hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; backdrop-filter: blur(12px); overflow: hidden; align-self: flex-end; }
+.hcard-img { width: 100%; height: 200px; background: linear-gradient(135deg, #1a0d00, #3d2000); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.hcard-img-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(255,154,0,.25) 0%, transparent 60%); }
+.ai-logo-big { font-family: var(--font-display); font-size: 80px; font-weight: 900; color: var(--ai-accent); position: relative; z-index: 2; text-shadow: 0 0 40px rgba(255,154,0,.5); }
+.hcard-body { padding: 20px; }
+.hcard-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.hcard-price-label { font-size: 11px; color: rgba(255,255,255,.5); }
+.hcard-price { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: #fff; }
+.hcard-price span { font-size: 13px; color: rgba(255,255,255,.4); font-weight: 400; font-family: var(--font); }
+.hcard-tag { background: rgba(255,154,0,.2); color: var(--ai-accent); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.hcard-meta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.hcard-meta-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,.7); }
+.hcard-meta-icon { width: 28px; height: 28px; background: rgba(255,255,255,.08); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.hcard-enq { background: var(--red); color: #fff; width: 100%; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 800; text-align: center; transition: all .2s; display: block; }
+.hcard-enq:hover { background: #c62828; transform: translateY(-1px); }
+
+.wave-sep { background: linear-gradient(135deg, #2d1a00 0%, #4a2e00 100%); line-height: 0; }
+.wave-sep svg { display: block; }
+
+.breadcrumb { background: var(--light); padding: 12px 5%; border-bottom: 1px solid var(--border); }
+.bc-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.bc-inner a { color: var(--navy); font-weight: 600; transition: color .2s; }
+.bc-inner a:hover { color: var(--red); }
+.bc-sep { color: #ccc; }
+.bc-current { color: var(--ai-orange); font-weight: 700; }
+
+.course-main { max-width: 1200px; margin: 50px auto; padding: 0 5%; display: grid; grid-template-columns: 1fr 320px; gap: 40px; }
+
+.sec-head { margin-bottom: 24px; }
+.sec-head h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); font-weight: 700; color: var(--navy); position: relative; padding-bottom: 12px; }
+.sec-head h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px; background: linear-gradient(90deg, var(--ai-orange), var(--red)); border-radius: 2px; }
+
+.about-box { background: var(--light); border-radius: 16px; padding: 28px; margin-bottom: 32px; border-left: 4px solid var(--ai-orange); }
+.about-box p { font-size: 14.5px; color: #444; line-height: 1.85; }
+
+.highlights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 36px; }
+.hl-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; align-items: flex-start; gap: 13px; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
+.hl-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.1); }
+.hl-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.hl-card h4 { font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.hl-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.curriculum-section { margin-bottom: 36px; }
+.module-item { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; transition: box-shadow .2s; }
+.module-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+.module-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; background: #fff; transition: background .15s; }
+.module-header:hover { background: #fff8f0; }
+.module-header.open { background: linear-gradient(135deg, #2d1a00, #4a2e00); }
+.module-header.open .mod-title { color: #fff; }
+.module-header.open .mod-count { color: rgba(255,255,255,.6); }
+.module-header.open .mod-arrow { color: var(--ai-accent); transform: rotate(180deg); }
+.mod-left { display: flex; align-items: center; gap: 12px; }
+.mod-num { width: 32px; height: 32px; background: linear-gradient(135deg, var(--ai-orange), #e67e00); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; flex-shrink: 0; }
+.module-header.open .mod-num { background: rgba(255,154,0,.3); }
+.mod-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+.mod-count { font-size: 12px; color: var(--muted); }
+.mod-arrow { font-size: 12px; color: var(--muted); transition: transform .3s; }
+.module-body { display: none; padding: 0 20px 16px; background: #fffbf5; border-top: 1px solid var(--border); }
+.module-body.open { display: block; }
+.topic-list { list-style: none; padding-top: 12px; }
+.topic-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #444; padding: 7px 0; border-bottom: 1px dashed #eee; }
+.topic-list li:last-child { border-bottom: none; }
+.topic-list li::before { content: '▸'; color: var(--ai-orange); font-size: 11px; flex-shrink: 0; }
+
+.projects-section { margin-bottom: 36px; }
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.proj-card { border-radius: 14px; overflow: hidden; position: relative; min-height: 140px; cursor: pointer; transition: transform .25s; }
+.proj-card:hover { transform: scale(1.03); }
+.proj-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+.proj-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 50%); display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; }
+.proj-name { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.proj-tag { font-size: 10.5px; color: rgba(255,255,255,.65); }
+
+.tools-section { margin-bottom: 36px; }
+.tools-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool-pill { display: flex; align-items: center; gap: 7px; background: var(--light); border: 1px solid var(--border); border-radius: 99px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--navy); transition: all .2s; }
+.tool-pill:hover { background: #fff3e0; border-color: var(--ai-orange); color: var(--ai-dark); }
+.tool-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.career-section { margin-bottom: 36px; }
+.career-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.career-card { background: linear-gradient(135deg, #2d1a00, #4a2e00); border-radius: 14px; padding: 18px; color: #fff; transition: transform .2s; }
+.career-card:hover { transform: translateY(-3px); }
+.career-icon { font-size: 26px; margin-bottom: 8px; }
+.career-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+.career-card p { font-size: 11.5px; color: rgba(255,255,255,.6); line-height: 1.5; }
+.career-salary { display: inline-block; background: rgba(255,154,0,.2); color: var(--ai-accent); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-top: 8px; }
+
+.cert-section { margin-bottom: 36px; }
+.cert-card { background: linear-gradient(135deg, var(--navy), #2a2a5e); border-radius: 16px; padding: 24px; color: #fff; display: flex; align-items: center; gap: 20px; margin-bottom: 12px; }
+.cert-icon { width: 56px; height: 56px; background: rgba(255,255,255,.08); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+.cert-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.cert-info p { font-size: 12.5px; color: rgba(255,255,255,.6); line-height: 1.5; }
+.cert-badge { margin-left: auto; background: var(--gold); color: var(--navy); font-size: 10.5px; font-weight: 800; padding: 5px 12px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+
+.sidebar { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 20px; }
+.side-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+.side-card-head { background: linear-gradient(135deg, #2d1a00, #4a2e00); padding: 20px; }
+.side-card-head h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.side-card-head p { font-size: 12px; color: rgba(255,255,255,.6); }
+.side-price { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--ai-accent); }
+.side-price-note { font-size: 11.5px; color: rgba(255,255,255,.5); font-family: var(--font); font-weight: 400; margin-left: 6px; }
+.side-body { padding: 20px; }
+.side-info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.side-info-list li { display: flex; align-items: center; gap: 11px; font-size: 13px; color: #444; }
+.side-info-icon { width: 34px; height: 34px; background: var(--light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.side-info-list li strong { color: var(--navy); }
+.side-enq-btn { width: 100%; background: var(--red); color: #fff; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 800; text-align: center; display: block; transition: all .2s; margin-bottom: 10px; }
+.side-enq-btn:hover { background: #c62828; transform: translateY(-1px); }
+.side-call { width: 100%; border: 2px solid var(--navy); color: var(--navy); padding: 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-align: center; display: block; transition: all .2s; }
+.side-call:hover { background: var(--navy); color: #fff; }
+.side-modes { background: var(--light); border-radius: 12px; padding: 14px; margin-top: 14px; }
+.side-modes h5 { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.mode-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mode-chip { background: #fff; border: 1px solid var(--border); border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--navy); padding: 5px 13px; }
+
+.mini-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+.mini-card h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.mini-card h4 span { font-size: 16px; }
+.mini-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.mini-list li { font-size: 12.5px; color: #555; display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+.mini-list li::before { content: '✓'; color: var(--ai-orange); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+.faq-section { margin-bottom: 36px; }
+.faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--navy); background: #fff; transition: background .15s; }
+.faq-q:hover { background: var(--light); }
+.faq-q.open { background: var(--navy); color: #fff; }
+.faq-q .faq-arr { font-size: 16px; transition: transform .3s; flex-shrink: 0; margin-left: 10px; }
+.faq-q.open .faq-arr { transform: rotate(45deg); }
+.faq-a { display: none; padding: 14px 18px; font-size: 13px; color: #555; line-height: 1.75; background: #fafbff; border-top: 1px solid var(--border); }
+.faq-a.open { display: block; }
+
+.contact-wrap { background: linear-gradient(135deg, #2d1a00, #4a2e00); border-radius: 20px; padding: 36px; margin-bottom: 20px; }
+.contact-wrap h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.contact-wrap p { color: rgba(255,255,255,.6); font-size: 13.5px; margin-bottom: 24px; }
+.cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cf-full { grid-column: 1 / -1; }
+.cf-grid input, .cf-grid select, .cf-grid textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.15); font-family: var(--font); font-size: 13.5px; color: #fff; background: rgba(255,255,255,.08); outline: none; transition: border-color .2s; }
+.cf-grid input::placeholder, .cf-grid textarea::placeholder { color: rgba(255,255,255,.4); }
+.cf-grid select { color: rgba(255,255,255,.7); }
+.cf-grid select option { background: #2d1a00; color: #fff; }
+.cf-grid input:focus, .cf-grid select:focus, .cf-grid textarea:focus { border-color: var(--ai-orange); }
+.cf-grid textarea { resize: vertical; min-height: 80px; }
+.cf-submit { background: var(--ai-orange); color: var(--ai-dark); padding: 13px 36px; border-radius: 10px; font-size: 14px; font-weight: 800; transition: all .2s; }
+.cf-submit:hover { background: var(--ai-accent); transform: translateY(-1px); }
+
+footer { background: #060d2e; color: #b3bcf5; padding: 40px 5% 20px; }
+.footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 28px; }
+@media(max-width:900px){ .footer-inner { grid-template-columns: 1fr 1fr; } }
+@media(max-width:520px){ .footer-inner { grid-template-columns: 1fr; } }
+.footer-logo-text { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #fff; }
+.footer-brand p { font-size: 12.5px; line-height: 1.75; margin-top: 10px; color: #8a9acc; max-width: 260px; }
+footer h4 { font-size: 11px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 14px; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+footer ul li a { color: #8a9acc; font-size: 12.5px; transition: color .2s; }
+footer ul li a:hover { color: var(--gold); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #5a6a9a; }
+
+@media(max-width:1000px){ .hero-grid { grid-template-columns: 1fr; } .hero-card { display: none; } .course-main { grid-template-columns: 1fr; } .sidebar { position: static; } }
+@media(max-width:700px){ .course-hero { padding: 40px 5% 0; } .highlights-grid { grid-template-columns: 1fr; } .projects-grid { grid-template-columns: 1fr; } .career-grid { grid-template-columns: 1fr; } .cf-grid { grid-template-columns: 1fr; } .cf-full { grid-column: 1; } .hero-stats { gap: 18px; } .cert-card { flex-direction: column; gap: 12px; } .cert-badge { margin-left: 0; } }
+@media(max-width:480px){ .navbar { padding: 0 4%; } .logo-text { font-size: 20px; } .enq-btn-nav { font-size: 12px; padding: 8px 14px; } }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="about.html">About Us</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#">Blog</a>
+    <a href="#">Find Us</a>
+  </div>
+  <div class="topbar-right">
+    <span>☎ +91 98948 65423</span>
+    <a href="#"><span>✉ cadpointkumbakonam@gmail.com</span></a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="logo-text">CAD<span>POINT</span></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="index.html" class="nav-back">← Home</a>
+    <a href="#enquiry" class="enq-btn-nav" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Enquire Now</a>
+  </div>
+</nav>
+
+<section class="course-hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="badge-cat">Vector Design</span>
+        <span class="badge-iso">🏅 ISO Certified</span>
+      </div>
+      <h1 class="hero-title">Adobe<br><span class="highlight">Illustrator</span><br>Mastery</h1>
+      <p class="hero-desc">Master the world's leading vector graphics software. Create logos, icons, illustrations, typography art, and print-ready designs from scratch to professional level.</p>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Hours Training</div></div>
+        <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Live Projects</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Job Support</div></div>
+        <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Student Rating</div></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#enquiry" class="btn-primary" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Enroll Now →</a>
+        <a href="#curriculum" class="btn-outline">View Syllabus</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hcard-img">
+        <div class="hcard-img-bg"></div>
+        <div class="ai-logo-big"><img src="https://i.pinimg.com/736x/32/cf/19/32cf19288ab17d64c7906118e30bdd67.jpg" alt=""></div>
+      </div>
+      <div class="hcard-body">
+        <div class="hcard-row">
+          <div>
+            <div class="hcard-price-label">Course Fee</div>
+            <div class="hcard-price">₹5,500 <span>/ onwards</span></div>
+          </div>
+          <span class="hcard-tag">EMI Available</span>
+        </div>
+        <div class="hcard-meta">
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">⏱</div> 50 Hours (2–3 months)</div>
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">📅</div> Flexible Batch Timings</div>
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">🎓</div> Certificate on Completion</div>
+          <div class="hcard-meta-row"><div class="hcard-meta-icon">💼</div> 100% Placement Support</div>
+        </div>
+        <a href="#enquiry" class="hcard-enq" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Get Free Demo Class →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-sep">
+  <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="50">
+    <path d="M0,30 C360,0 1080,60 1440,20 L1440,0 L0,0 Z" fill="#4a2e00"/>
+    <path d="M0,40 C400,10 1000,70 1440,30 L1440,50 L0,50 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<div class="breadcrumb">
+  <div class="bc-inner">
+    <a href="index.html">Home</a>
+    <span class="bc-sep">›</span>
+    <a href="#">Graphic Design</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-current">Adobe Illustrator</span>
+  </div>
+</div>
+
+<div class="course-main">
+  <div class="left-col">
+
+    <div class="sec-head reveal"><h2>About This Course</h2></div>
+    <div class="about-box reveal">
+      <p>Adobe Illustrator is the industry-standard vector graphics software used by logo designers, illustrators, branding experts, and print designers worldwide. This comprehensive course at Cadpoint Kumbakonam takes you from beginner to professional level — mastering the Pen tool, Bezier curves, shape building, typography art, and brand identity design, with real-world projects that build your portfolio.</p>
+    </div>
+
+    <div class="sec-head reveal"><h2>Course Highlights</h2></div>
+    <div class="highlights-grid">
+      <div class="hl-card reveal">
+        <div class="hl-icon" style="background:#fff3e0;">✏️</div>
+        <div><h4>Vector Drawing & Pen Tool</h4><p>Master Bezier curves, anchor points, and precise path drawing for professional illustrations.</p></div>
+      </div>
+      <div class="hl-card reveal">
+        <div class="hl-icon" style="background:#e8f0ff;">🔷</div>
+        <div><h4>Logo & Brand Identity</h4><p>Design scalable logos, icons, and complete brand identity systems for real clients.</p></div>
+      </div>
+      <div class="hl-card reveal">
+        <div class="hl-icon" style="background:#e8fff0;">🎨</div>
+        <div><h4>Color Theory & Swatches</h4><p>Master color palettes, gradients, global swatches, and Adobe Color integration.</p></div>
+      </div>
+      <div class="hl-card reveal">
+        <div class="hl-icon" style="background:#ffe8f0;">🖋</div>
+        <div><h4>Typography & Text Effects</h4><p>Create stunning typographic art, text on path, and custom lettering designs.</p></div>
+      </div>
+      <div class="hl-card reveal">
+        <div class="hl-icon" style="background:#f0e8ff;">📦</div>
+        <div><h4>Packaging & Print Design</h4><p>Design product labels, packaging mockups, and print-ready artwork with bleed/trim.</p></div>
+      </div>
+      <div class="hl-card reveal">
+        <div class="hl-icon" style="background:#fffbe8;">💼</div>
+        <div><h4>Portfolio Building</h4><p>Build a real-world portfolio with 12+ projects to showcase to clients and employers.</p></div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" id="curriculum"><h2>Course Curriculum</h2></div>
+    <div class="curriculum-section">
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">01</div><div class="mod-title">Introduction to Illustrator</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">5 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Illustrator Interface & Workspace Setup</li>
+            <li>Vector vs Raster: Understanding the Difference</li>
+            <li>Artboards, Canvas & Document Setup</li>
+            <li>File Formats: AI, EPS, SVG, PDF, PNG</li>
+            <li>Toolbox Overview & Keyboard Shortcuts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">02</div><div class="mod-title">Drawing Tools & Shapes</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">7 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Basic Shape Tools (Rectangle, Ellipse, Polygon, Star)</li>
+            <li>Pathfinder & Shape Builder Tool</li>
+            <li>Pen Tool Mastery: Drawing Curves & Paths</li>
+            <li>Curvature Tool & Smooth Drawing</li>
+            <li>Pencil & Brush Tools</li>
+            <li>Blob Brush & Eraser Tool</li>
+            <li>Expanding & Flattening Paths</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">03</div><div class="mod-title">Color, Gradients & Swatches</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">6 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Fill & Stroke, Color Picker</li>
+            <li>Global Swatches & Color Groups</li>
+            <li>Linear, Radial & Freeform Gradients</li>
+            <li>Gradient Mesh Tool</li>
+            <li>Pattern Creation & Pattern Fills</li>
+            <li>Adobe Color Themes Integration</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">04</div><div class="mod-title">Typography & Text Design</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">6 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Area Text, Point Text & Text on Path</li>
+            <li>Character & Paragraph Formatting</li>
+            <li>Outline Text & Custom Lettering</li>
+            <li>Variable Fonts & OpenType Features</li>
+            <li>Creating Logotype / Wordmark Designs</li>
+            <li>Text Effects: 3D, Neon, Retro, Metallic</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">05</div><div class="mod-title">Logo & Brand Identity Design</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">7 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Logo Design Process & Brief Analysis</li>
+            <li>Icon Design: Flat, Line, Filled Styles</li>
+            <li>Monogram & Lettermark Logo Creation</li>
+            <li>Mascot & Character-Based Logo</li>
+            <li>Brand Colour Palette & Typography Guide</li>
+            <li>Logo Variations: Light, Dark, Horizontal, Stacked</li>
+            <li>Brand Identity Kit (Business Card, Letterhead, etc.)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">06</div><div class="mod-title">Illustration & Digital Art</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">5 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Flat Design Illustration Techniques</li>
+            <li>Isometric Illustration Basics</li>
+            <li>Character Design & Cartoon Art</li>
+            <li>Infographic & Data Visualization Design</li>
+            <li>Poster & Editorial Illustration</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">07</div><div class="mod-title">Print & Packaging Design</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">5 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Bleed, Trim & Safe Zone Setup</li>
+            <li>Product Label & Sticker Design</li>
+            <li>Packaging Dieline Mockup Creation</li>
+            <li>Flyer & Brochure Layout with Illustrator</li>
+            <li>Export for Print (PDF X/1-a, CMYK)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="module-item reveal">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="mod-left"><div class="mod-num">08</div><div class="mod-title">Portfolio & Freelancing</div></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span class="mod-count">4 Topics</span><span class="mod-arrow">▾</span></div>
+        </div>
+        <div class="module-body">
+          <ul class="topic-list">
+            <li>Building a Behance / Dribbble Portfolio</li>
+            <li>Freelancing on Fiverr & Upwork for Designers</li>
+            <li>Pricing Logo & Brand Design Projects</li>
+            <li>Interview Tips & Portfolio Presentation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Real-World Projects</h2></div>
+    <div class="projects-section">
+      <div class="projects-grid">
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#2d1500,#6b3a00);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/736x/28/08/bd/2808bdb251440239b698249a9fbb4184.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Brand Logo Design</div><div class="proj-tag">Vector Logo + Brand Identity</div></div>
+        </div>
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#001a3d,#003a6b);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/1200x/5e/3a/4c/5e3a4c1621595b3f94494006a2f3df74.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Character Illustration</div><div class="proj-tag">Flat Design + Vector Art</div></div>
+        </div>
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#1a1a00,#3d3a00);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/1200x/e3/d6/c5/e3d6c56dc0ce3ccd557771152316ead9.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Product Packaging Design</div><div class="proj-tag">Label + Dieline Mockup</div></div>
+        </div>
+        <div class="proj-card reveal" style="background:linear-gradient(135deg,#1a0a30,#3d1a6e);">
+          <div class="proj-bg"><img src="https://i.pinimg.com/736x/58/19/ce/5819ce7fc755f27b8d2091243ab21689.jpg" alt=""></div>
+          <div class="proj-overlay"><div class="proj-name">Infographic Design</div><div class="proj-tag">Data Visualisation</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Tools & Software Covered</h2></div>
+    <div class="tools-section reveal">
+      <div class="tools-wrap">
+        <div class="tool-pill"><div class="tool-dot" style="background:#ff9a00;"></div>Adobe Illustrator CC</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#ff6c00;"></div>Adobe Bridge</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#31a8ff;"></div>Adobe Fonts</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#9c27b0;"></div>Adobe Color</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#e91e63;"></div>Adobe Stock</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#34a853;"></div>Behance Portfolio</div>
+        <div class="tool-pill"><div class="tool-dot" style="background:#4285f4;"></div>SVG Export for Web</div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Career Opportunities</h2></div>
+    <div class="career-section">
+      <div class="career-grid">
+        <div class="career-card reveal">
+          <div class="career-icon">🔷</div>
+          <h4>Logo & Brand Designer</h4>
+          <p>Design logos, brand identities, and visual systems for startups and enterprises.</p>
+          <span class="career-salary">₹20,000 – ₹50,000/mo</span>
+        </div>
+        <div class="career-card reveal">
+          <div class="career-icon">🎨</div>
+          <h4>Illustrator / Artist</h4>
+          <p>Create vector illustrations, character art, icons, and editorial artwork.</p>
+          <span class="career-salary">₹18,000 – ₹45,000/mo</span>
+        </div>
+        <div class="career-card reveal">
+          <div class="career-icon">📦</div>
+          <h4>Packaging Designer</h4>
+          <p>Design product packaging, labels, and retail-ready print artwork.</p>
+          <span class="career-salary">₹20,000 – ₹40,000/mo</span>
+        </div>
+        <div class="career-card reveal">
+          <div class="career-icon">💻</div>
+          <h4>Freelance Logo Designer</h4>
+          <p>Work independently, delivering logo and brand design projects on Fiverr & Upwork.</p>
+          <span class="career-salary">₹1,000 – ₹10,000/project</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Certifications You'll Earn</h2></div>
+    <div class="cert-section">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>Cadpoint Adobe Illustrator Certificate</h4>
+          <p>ISO certified course completion certificate recognised nationally by employers and institutions. Verified digital certificate included.</p>
+        </div>
+        <span class="cert-badge">ISO Certified</span>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-info">
+          <h4>Adobe Certified Professional (Optional)</h4>
+          <p>Guidance and coaching to appear for the official Adobe Certified Professional exam — the globally recognized industry credential.</p>
+        </div>
+        <span class="cert-badge">Adobe Official</span>
+      </div>
+    </div>
+
+    <div class="sec-head reveal"><h2>Frequently Asked Questions</h2></div>
+    <div class="faq-section">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFAQ(this)">What is the difference between Illustrator and Photoshop? <span class="faq-arr">+</span></div>
+        <div class="faq-a">Photoshop works with raster (pixel-based) images and is ideal for photo editing. Illustrator works with vectors, meaning your designs can be scaled to any size without losing quality — perfect for logos, icons, and print design. Both are complementary skills used by professional graphic designers.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFAQ(this)">Is this course suitable for complete beginners? <span class="faq-arr">+</span></div>
+        <div class="faq-a">Absolutely! No prior design experience is needed. We start from scratch — understanding the interface, basic tools, and gradually progress to professional logo and brand design. Many of our students have zero design background before joining.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFAQ(this)">How long does the course take? <span class="faq-arr">+</span></div>
+        <div class="faq-a">The course is 50 hours, typically completed in 2–3 months. We offer morning, afternoon, evening, and weekend batches. Working professionals can choose flexible part-time schedules.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFAQ(this)">Is online learning available? <span class="faq-arr">+</span></div>
+        <div class="faq-a">Yes! We offer In-Centre (Kumbakonam), Online live sessions, and Hybrid modes. All live sessions are recorded and accessible for revision.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFAQ(this)">Will I get placement support after completion? <span class="faq-arr">+</span></div>
+        <div class="faq-a">Yes. Cadpoint provides 100% placement assistance: resume building, mock interviews, portfolio reviews, job referrals through our hiring partner network, and alumni placement community access.</div>
+      </div>
+    </div>
+
+    <div id="enquiry" class="contact-wrap reveal">
+      <h2>Enroll / Enquire Now</h2>
+      <p>Fill in your details and our counsellor will contact you within 24 hours with free demo class details.</p>
+      <div class="cf-grid">
+        <input type="text" placeholder="Your Full Name" required>
+        <input type="tel" placeholder="Mobile Number" required>
+        <input type="email" placeholder="Email Address" class="cf-full">
+        <select class="cf-full">
+          <option value="">Preferred Learning Mode</option>
+          <option>In-Centre (Kumbakonam)</option>
+          <option>Online Live Classes</option>
+          <option>Hybrid Mode</option>
+        </select>
+        <select class="cf-full">
+          <option value="">Preferred Batch Timing</option>
+          <option>Morning Batch (9 AM – 12 PM)</option>
+          <option>Afternoon Batch (1 PM – 4 PM)</option>
+          <option>Evening Batch (5 PM – 8 PM)</option>
+          <option>Weekend Batch</option>
+        </select>
+        <textarea placeholder="Any questions or comments? (optional)" class="cf-full"></textarea>
+        <button class="cf-submit cf-full" style="width:fit-content;">Get Free Demo →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sidebar">
+    <div class="side-card">
+      <div class="side-card-head">
+        <h3>Adobe Illustrator</h3>
+        <p>Vector Design Course</p>
+        <div style="margin-top:12px;"><span class="side-price">₹5,500</span><span class="side-price-note">/ onwards</span></div>
+      </div>
+      <div class="side-body">
+        <ul class="side-info-list">
+          <li><div class="side-info-icon">⏱</div><div><strong>Duration:</strong> 50 Hours</div></li>
+          <li><div class="side-info-icon">📅</div><div><strong>Timeline:</strong> 2–3 Months</div></li>
+          <li><div class="side-info-icon">🎓</div><div><strong>Certificate:</strong> ISO Certified</div></li>
+          <li><div class="side-info-icon">📶</div><div><strong>Level:</strong> Beginner to Pro</div></li>
+          <li><div class="side-info-icon">🗣</div><div><strong>Language:</strong> Tamil + English</div></li>
+          <li><div class="side-info-icon">💳</div><div><strong>Payment:</strong> EMI Available</div></li>
+          <li><div class="side-info-icon">💼</div><div><strong>Placement:</strong> 100% Support</div></li>
+        </ul>
+        <a href="#enquiry" class="side-enq-btn" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;">Enroll Now →</a>
+        <a href="tel:+919894865423" class="side-call">☎ Call to Enquire</a>
+        <div class="side-modes">
+          <h5>Learning Modes</h5>
+          <div class="mode-chips">
+            <span class="mode-chip">🏛 In-Centre</span>
+            <span class="mode-chip">💻 Online</span>
+            <span class="mode-chip">🔀 Hybrid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h4><span>✅</span> Prerequisites</h4>
+      <ul class="mini-list">
+        <li>Basic computer knowledge</li>
+        <li>No design experience needed</li>
+        <li>Windows 10/11 or macOS</li>
+        <li>Creative mindset</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4><span>🎁</span> What's Included</h4>
+      <ul class="mini-list">
+        <li>Study materials & notes</li>
+        <li>Vector asset packs</li>
+        <li>12+ real project assignments</li>
+        <li>Recorded class access</li>
+        <li>ISO Course Certificate</li>
+        <li>Placement support</li>
+        <li>Alumni community access</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4><span>📞</span> Contact Us</h4>
+      <ul class="mini-list" style="gap:6px;">
+        <li>+91 98948 65423</li>
+        <li>cadpointkumbakonam@gmail.com</li>
+        <li>Kumbakonam, Tamil Nadu</li>
+      </ul>
+      <a href="#enquiry" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});return false;" style="display:block;margin-top:14px;background:var(--ai-orange);color:var(--ai-dark);text-align:center;padding:11px;border-radius:9px;font-weight:800;font-size:13px;transition:all .2s;">Get Free Counselling →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-text">CADPOINT</div>
+      <p>ISO Certified IT & ITES Training Institute. Empowering students with industry-aligned technology skills in Kumbakonam.</p>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+        <a href="tel:+919894865423" style="color:#b3bcf5;font-size:12.5px;">☎ +91 98948 65423</a>
+        <a href="mailto:cadpointkumbakonam@gmail.com" style="color:#b3bcf5;font-size:12.5px;">✉ cadpointkumbakonam@gmail.com</a>
+      </div>
+    </div>
+    <div>
+      <h4>Graphic Design</h4>
+      <ul>
+        <li><a href="photoshop.html">Adobe Photoshop</a></li>
+        <li><a href="illustrator.html">Adobe Illustrator</a></li>
+        <li><a href="#">CorelDRAW</a></li>
+        <li><a href="indesign.html">InDesign</a></li>
+        <li><a href="Premiere.html">Premiere Pro</a></li>
+        <li><a href="aftereffects.html">After Effects</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Other Courses</h4>
+      <ul>
+        <li><a href="python.html">Python</a></li>
+        <li><a href="fullstack.html">Full Stack</a></li>
+        <li><a href="autocad-civil.html">AutoCAD Civil</a></li>
+        <li><a href="#">Tally Prime</a></li>
+        <li><a href="datascience.html">Data Science</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Placements</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Cadpoint Kumbakonam. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+function toggleModule(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  document.querySelectorAll('.module-header').forEach(h => { h.classList.remove('open'); h.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { header.classList.add('open'); body.classList.add('open'); }
+}
+function toggleFAQ(el) {
+  const ans = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { el.classList.add('open'); ans.classList.add('open'); }
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

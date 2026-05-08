@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Cadpoint Kumbakonam</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root {
+  --red: #e63312;
+  --dark: #0f0f1a;
+  --navy: #1a1a2e;
+  --gold: #f5a623;
+  --light: #f7f7fb;
+  --white: #fff;
+  --muted: #888;
+  --border: #e8e8ef;
+  --card-shadow: 0 4px 24px rgba(26,26,46,0.10);
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Rajdhani', sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: #fff; color: #222; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+
+/* ── TOP BAR ── */
+.topbar { background: var(--dark); padding: 7px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #aaa; flex-wrap: wrap; gap: 6px; }
+.topbar a { color: #aaa; transition: color .2s; }
+.topbar a:hover { color: var(--gold); }
+.topbar-left { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-right { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.topbar-right span { color: var(--gold); font-weight: 600; }
+@media (max-width:600px){ .topbar{padding:6px 4%;} .topbar-left{display:none;} .topbar-right{gap:12px;font-size:11px;} }
+
+/* ── NAVBAR ── */
+.navbar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+.logo img { height: 52px; width: auto; object-fit: contain; }
+.nav-links { display: flex; align-items: center; height: 72px; gap: 2px; }
+.nav-item { position: relative; height: 72px; display: flex; align-items: center; }
+.nav-item > a { display: flex; align-items: center; gap: 4px; height: 100%; padding: 0 13px; font-size: 13px; font-weight: 600; color: #333; white-space: nowrap; transition: color .2s; }
+.nav-item > a .bi-chevron-down { font-size: 10px; transition: transform .2s; }
+.nav-item:hover > a { color: var(--red); }
+.nav-item:hover > a .bi-chevron-down { transform: rotate(180deg); }
+.nav-item:hover .dropdown { display: flex; }
+.dropdown { display: none; position: absolute; top: 72px; left: 0; background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--red); box-shadow: 0 20px 60px rgba(0,0,0,.12); z-index: 9999; padding: 24px 28px; gap: 32px; min-width: 360px; animation: fadeDown .18s ease; }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);} }
+.drop-col { min-width: 180px; }
+.drop-col h4 { font-size: 10px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; padding-bottom: 7px; border-bottom: 1px dashed #eee; }
+.drop-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 13px; color: #333; border-radius: 8px; transition: background .15s, color .15s; margin-bottom: 2px; }
+.drop-link:hover { background: #fff5f3; color: var(--red); }
+.new-badge { background: var(--red); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 99px; margin-left: auto; }
+.enq-btn { background: var(--red); color: #fff; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: transform .2s, box-shadow .2s; white-space: nowrap; }
+.enq-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(230,51,18,.35); }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2.5px; background: var(--dark); border-radius: 2px; }
+@media (max-width:900px){ .nav-links{display:none;} .hamburger{display:flex;} .enq-btn{display:none;} }
+
+/* ── DRAWER ── */
+.drawer-overlay { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.5); }
+.drawer-overlay.open { display: block; }
+.drawer { position: absolute; top: 0; right: 0; width: min(320px,88vw); height: 100%; background: #fff; overflow-y: auto; transform: translateX(100%); transition: transform .32s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; }
+.drawer-overlay.open .drawer { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 1; }
+.drawer-head img { height: 40px; }
+.drawer-close { width: 34px; height: 34px; border-radius: 8px; background: #f4f4f8; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.drawer-body { padding: 12px 16px 24px; flex: 1; }
+.drawer-group { margin-bottom: 4px; }
+.drawer-label { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: #333; cursor: pointer; transition: background .15s; }
+.drawer-label:hover { background: #fff5f3; color: var(--red); }
+.drawer-label .arr { font-size: 12px; transition: transform .2s; }
+.drawer-label.open-acc .arr { transform: rotate(180deg); }
+.drawer-acc { display: none; padding: 4px 8px 8px 20px; border-left: 2px solid #f0f0f8; margin-left: 14px; }
+.drawer-acc.open { display: block; }
+.drawer-acc a { display: block; padding: 8px 10px; font-size: 13px; color: #555; border-radius: 7px; transition: background .15s; }
+.drawer-acc a:hover { background: #fff5f3; color: var(--red); }
+.drawer-enq { display: block; margin: 16px 0; background: var(--red); color: #fff; text-align: center; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+
+/* ── PAGE HERO ── */
+.page-hero {
+  background: linear-gradient(135deg,#0d0d2e 0%,#1a1a4e 55%,#2d1a0a 100%);
+  padding: 70px 5% 60px;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 75% 40%, rgba(245,166,35,.10) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(230,51,18,.09) 0%, transparent 55%);
+}
+.page-hero-inner { max-width: 700px; position: relative; z-index: 2; }
+.breadcrumb { font-size: 12px; color: rgba(255,255,255,.4); margin-bottom: 16px; display: flex; align-items: center; gap: 7px; }
+.breadcrumb a { color: var(--gold); }
+.breadcrumb i { font-size: 10px; }
+.page-hero h1 { font-family: var(--font-display); font-size: clamp(32px,5.5vw,56px); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 14px; }
+.page-hero h1 .accent { color: var(--gold); }
+.page-hero p { color: rgba(255,255,255,.58); font-size: 15px; line-height: 1.78; max-width: 480px; }
+.hero-deco-ring {
+  position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+  width: 260px; height: 260px;
+  border: 2px solid rgba(245,166,35,.12);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.hero-deco-ring::before {
+  content: '';
+  width: 190px; height: 190px;
+  border: 2px solid rgba(230,51,18,.15);
+  border-radius: 50%;
+  position: absolute;
+}
+.hero-deco-icon {
+  font-size: 72px;
+  color: rgba(255,255,255,.08);
+  line-height: 1;
+}
+@media (max-width:780px){ .hero-deco-ring{display:none;} }
+
+/* ── QUICK INFO STRIP ── */
+.info-strip { background: var(--navy); padding: 0 5%; }
+.info-strip-inner { max-width: 1100px; margin: auto; display: flex; justify-content: center; flex-wrap: wrap; }
+.info-chip {
+  display: flex; align-items: center; gap: 14px;
+  padding: 22px 30px; border-right: 1px solid rgba(255,255,255,.07);
+  transition: background .2s;
+}
+.info-chip:last-child { border-right: none; }
+.info-chip:hover { background: rgba(255,255,255,.04); }
+.info-chip-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.ic-red { background: rgba(230,51,18,.18); color: #ff6b4a; }
+.ic-gold { background: rgba(245,166,35,.15); color: var(--gold); }
+.ic-blue { background: rgba(100,130,255,.15); color: #7b9fff; }
+.ic-green { background: rgba(40,200,100,.12); color: #4dca7c; }
+.info-chip h4 { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+.info-chip p { font-size: 13.5px; font-weight: 600; color: #fff; }
+.info-chip a { color: var(--gold); font-size: 13.5px; font-weight: 600; }
+.info-chip a:hover { text-decoration: underline; }
+@media (max-width:900px){ .info-chip{padding:16px 20px;} }
+@media (max-width:600px){ .info-strip-inner{flex-direction:column;} .info-chip{border-right:none; border-bottom:1px solid rgba(255,255,255,.06);} }
+
+/* ── MAIN CONTACT SECTION ── */
+.contact-main { padding: 64px 5%; background: var(--light); }
+.contact-wrap { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr 1.35fr; gap: 32px; align-items: start; }
+@media (max-width:860px){ .contact-wrap{grid-template-columns:1fr;} }
+
+/* LEFT PANEL */
+.contact-left { display: flex; flex-direction: column; gap: 20px; }
+
+.cleft-card {
+  background: #fff; border-radius: 16px; padding: 26px 24px;
+  box-shadow: var(--card-shadow); border: 1px solid var(--border);
+}
+.cleft-card-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
+}
+.cleft-card-header .card-icon-wrap {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; flex-shrink: 0;
+}
+.ciw-blue { background: #eef0ff; color: #5c6fc7; }
+.ciw-red  { background: #fff0ee; color: var(--red); }
+.ciw-green{ background: #eeffee; color: #2e9e58; }
+.ciw-gold { background: #fffbee; color: #c87d00; }
+.cleft-card-header h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--navy); }
+.cleft-card > p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+
+.contact-detail-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; padding: 12px 14px; background: var(--light); border-radius: 10px; border: 1px solid var(--border); transition: border-color .2s, box-shadow .2s; }
+.contact-detail-row:last-child { margin-bottom: 0; }
+.contact-detail-row:hover { border-color: #d8d8e8; box-shadow: 0 2px 10px rgba(26,26,46,.06); }
+.cdr-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.cdr-red  { background: #fff0ee; color: var(--red); }
+.cdr-gold { background: #fffbee; color: #c87d00; }
+.cdr-navy { background: #eef0ff; color: #5c6fc7; }
+.cdr-green{ background: #eeffee; color: #2e9e58; }
+.cdr-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 3px; }
+.cdr-val { font-size: 13.5px; font-weight: 600; color: var(--navy); line-height: 1.5; }
+.cdr-val a { color: var(--navy); transition: color .2s; }
+.cdr-val a:hover { color: var(--red); }
+
+/* Hours grid */
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.hours-row {
+  background: var(--light); border-radius: 10px; padding: 11px 14px;
+  border: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
+}
+.hours-row .hr-icon { font-size: 14px; color: var(--muted); flex-shrink: 0; }
+.hours-row .day { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 2px; }
+.hours-row .time { font-size: 12.5px; font-weight: 600; color: var(--navy); }
+.hours-row.closed .hr-icon { color: var(--red); }
+.hours-row.closed .time { color: var(--red); }
+
+/* Social */
+.social-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.social-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px;
+  font-size: 12.5px; font-weight: 700;
+  transition: transform .18s, box-shadow .18s;
+}
+.social-btn i { font-size: 16px; }
+.social-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+.sb-wa  { background: #25d366; color: #fff; }
+.sb-ig  { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+.sb-yt  { background: #ff0000; color: #fff; }
+.sb-li  { background: #0077b5; color: #fff; }
+
+/* RIGHT PANEL — FORM */
+.contact-right {
+  background: #fff; border-radius: 20px; padding: 38px 36px;
+  box-shadow: 0 8px 40px rgba(26,26,46,.12); border: 1px solid var(--border);
+}
+@media (max-width:600px){ .contact-right{padding:26px 20px;} }
+
+.form-top { margin-bottom: 28px; }
+.form-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; color: var(--red);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+  background: #fff5f3; padding: 5px 12px; border-radius: 99px;
+  border: 1px solid rgba(230,51,18,.15);
+}
+.form-tag i { font-size: 13px; }
+.form-top h2 { font-family: var(--font-display); font-size: clamp(24px,3.5vw,32px); font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.2; }
+.form-top p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid .full { grid-column: 1 / -1; }
+@media (max-width:500px){ .form-grid{grid-template-columns:1fr;} .form-grid .full{grid-column:1;} }
+
+.field-wrap { position: relative; }
+.field-wrap label {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 700; color: #555;
+  margin-bottom: 7px; text-transform: uppercase; letter-spacing: .6px;
+}
+.field-wrap label i { font-size: 13px; color: #888; }
+.field-wrap label span { color: var(--red); }
+
+.input-wrap { position: relative; }
+.input-wrap i.input-icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  font-size: 15px; color: #bbb; pointer-events: none; z-index: 1;
+}
+.input-wrap .form-textarea ~ i.input-icon { top: 16px; transform: none; }
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%; padding: 12px 14px 12px 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font); font-size: 13.5px;
+  color: var(--dark); background: #fff;
+  outline: none; transition: border-color .2s, box-shadow .2s;
+  /* -webkit-appearance: none; */
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(230,51,18,.08);
+}
+.form-input::placeholder,
+.form-textarea::placeholder { color: #bbb; }
+.form-textarea { resize: vertical; min-height: 100px; padding-top: 14px; }
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer;
+}
+
+/* Radio group */
+.radio-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.radio-opt { position: relative; }
+.radio-opt input { position: absolute; opacity: 0; width: 0; height: 0; }
+.radio-opt label {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: 9px;
+  border: 1.5px solid var(--border);
+  font-size: 12.5px; font-weight: 600; color: #555;
+  cursor: pointer; transition: all .18s;
+}
+.radio-opt label i { font-size: 15px; }
+.radio-opt input:checked + label { border-color: var(--red); background: #fff5f3; color: var(--red); }
+
+/* Submit */
+.submit-wrap { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+.submit-btn {
+  background: var(--red); color: #fff;
+  padding: 14px 36px; border-radius: 10px;
+  font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 9px;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.submit-btn i { font-size: 16px; }
+.submit-btn:hover { background: #c62828; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,51,18,.35); }
+.submit-btn:active { transform: translateY(0); }
+.submit-note { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.submit-note i { color: #25d366; font-size: 15px; }
+
+/* Toast */
+.toast {
+  display: none; position: fixed; bottom: 30px; right: 30px;
+  background: #1a1a2e; color: #fff;
+  padding: 14px 22px; border-radius: 12px;
+  font-size: 13.5px; font-weight: 600;
+  box-shadow: 0 10px 40px rgba(0,0,0,.25);
+  z-index: 9999; align-items: center; gap: 10px;
+  border-left: 4px solid #25d366;
+  animation: toastIn .35s ease;
+}
+.toast.show { display: flex; }
+.toast i { color: #25d366; font-size: 18px; }
+@keyframes toastIn { from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);} }
+
+/* ── MAP SECTION ── */
+.map-section { padding: 0 5% 60px; background: var(--light); }
+.map-inner { max-width: 1100px; margin: auto; }
+.map-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.map-head-left { display: flex; align-items: center; gap: 12px; }
+.map-head-left .map-title-icon {
+  width: 42px; height: 42px; background: #eef0ff;
+  border-radius: 11px; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #5c6fc7;
+}
+.map-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--navy); }
+.directions-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--navy); color: #fff;
+  padding: 11px 22px; border-radius: 10px;
+  font-size: 13px; font-weight: 700;
+  transition: background .2s, transform .15s;
+}
+.directions-btn i { font-size: 16px; }
+.directions-btn:hover { background: #283593; transform: translateY(-1px); }
+.map-frame-wrap {
+  width: 100%; border-radius: 18px; overflow: hidden;
+  box-shadow: var(--card-shadow); border: 1px solid var(--border);
+  background: #e8e8ef; position: relative;
+}
+.map-frame-wrap iframe { width: 100%; height: 380px; border: 0; display: block; }
+
+/* ── FAQ ── */
+.faq-section { padding: 60px 5%; background: #fff; }
+.faq-inner { max-width: 800px; margin: auto; }
+.faq-head { text-align: center; margin-bottom: 36px; }
+.faq-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; color: var(--red);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+  background: #fff5f3; padding: 5px 14px; border-radius: 99px;
+  border: 1px solid rgba(230,51,18,.15);
+}
+.faq-tag i { font-size: 13px; }
+.faq-head h2 { font-family: var(--font-display); font-size: clamp(24px,4vw,34px); font-weight: 700; color: var(--navy); }
+
+.faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; transition: box-shadow .2s; }
+.faq-item:hover { box-shadow: 0 4px 16px rgba(26,26,46,.08); }
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 20px; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--navy);
+  transition: background .18s; gap: 12px;
+}
+.faq-q-left { display: flex; align-items: center; gap: 12px; }
+.faq-q-left .faq-q-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--light); display: flex; align-items: center;
+  justify-content: center; font-size: 15px; color: var(--muted);
+  flex-shrink: 0; transition: background .18s, color .18s;
+}
+.faq-q:hover { background: #fafafa; }
+.faq-q.open { background: #fff5f3; color: var(--red); }
+.faq-q.open .faq-q-icon { background: #ffe8e4; color: var(--red); }
+.faq-arr { font-size: 18px; transition: transform .25s; flex-shrink: 0; color: var(--muted); }
+.faq-q.open .faq-arr { transform: rotate(45deg); color: var(--red); }
+.faq-a { display: none; padding: 0 20px 18px 64px; font-size: 13.5px; color: var(--muted); line-height: 1.78; border-top: 1px solid var(--border); }
+.faq-a.open { display: block; }
+
+/* ── MARQUEE ── */
+.marquee-wrap { background: rgb(255,123,0); padding: 14px 0; overflow: hidden; }
+.marquee-track { display: flex; gap: 40px; animation: marqueeScroll 22s linear infinite; white-space: nowrap; }
+.marquee-item { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 2px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.marquee-item i { font-size: 13px; }
+@keyframes marqueeScroll { 0%{transform:translateX(0);}100%{transform:translateX(-50%);} }
+
+/* ── FOOTER ── */
+footer { background: #060d2e; color: #b3bcf5; padding: 50px 5% 20px; }
+.footer-inner { max-width: 1240px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+@media (max-width:900px){ .footer-inner{grid-template-columns:1fr 1fr;gap:28px;} }
+@media (max-width:520px){ .footer-inner{grid-template-columns:1fr;gap:24px;} }
+.footer-logo-text { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #fff; }
+.footer-brand p { font-size: 12.5px; line-height: 1.75; margin-top: 10px; color: #8a9acc; max-width: 270px; }
+.footer-contact-links { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.footer-contact-links a { color: #b3bcf5; font-size: 12.5px; display: flex; align-items: center; gap: 8px; transition: color .2s; }
+.footer-contact-links a i { font-size: 14px; width: 16px; }
+.footer-contact-links a:hover { color: var(--gold); }
+footer h4 { font-size: 12px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 14px; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+footer ul li a { color: #8a9acc; font-size: 12.5px; transition: color .2s; display: flex; align-items: center; gap: 6px; }
+footer ul li a i { font-size: 11px; opacity: .6; }
+footer ul li a:hover { color: var(--gold); }
+.footer-bottom { max-width: 1240px; margin: 0 auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #5a6a9a; }
+@media (max-width:520px){ .footer-bottom{flex-direction:column;text-align:center;} }
+
+/* ── ANIM ── */
+.anim-item { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+.anim-item.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="about.html">About Us</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#">Blog</a>
+    <a href="contact.html" style="color:var(--gold)">Find Us</a>
+  </div>
+  <div class="topbar-right">
+    <span><i class="bi bi-telephone-fill"></i> +91 98948 65423</span>
+    <a href="mailto:cadpointkumbakonam@gmail.com"><span><i class="bi bi-envelope-fill"></i> cadpointkumbakonam@gmail.com</span></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="logo" href="index.html">
+    <img src="images/cadpoint kumbakonam logo (1).png" alt="Cadpoint Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span style="display:none;font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--navy)">CADPOINT</span>
+  </a>
+  <div class="nav-links">
+    <div class="nav-item">
+      <a href="#">Graphic Design <i class="bi bi-chevron-down"></i></a>
+      <div class="dropdown" style="min-width:320px;">
+        <div class="drop-col">
+          <h4>Design Courses</h4>
+          <a href="photoshop.html" class="drop-link"><i class="bi bi-brush"></i> Adobe Photoshop</a>
+          <a href="illustrator.html" class="drop-link"><i class="bi bi-vector-pen"></i> Adobe Illustrator</a>
+          <a href="coreldraw.html" class="drop-link"><i class="bi bi-palette"></i> CorelDRAW</a>
+          <a href="indesign.html" class="drop-link"><i class="bi bi-layout-text-window"></i> InDesign & Page Layout</a>
+          <a href="Premiere.html" class="drop-link"><i class="bi bi-camera-video"></i> Adobe Premiere Pro <span class="new-badge">NEW</span></a>
+          <a href="aftereffects.html" class="drop-link"><i class="bi bi-stars"></i> After Effects <span class="new-badge">NEW</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Programming <i class="bi bi-chevron-down"></i></a>
+      <div class="dropdown" style="min-width:460px;">
+        <div class="drop-col">
+          <h4>Software & Web</h4>
+          <a href="python.html" class="drop-link"><i class="bi bi-code-slash"></i> Python Programming</a>
+          <a href="fullstack.html" class="drop-link"><i class="bi bi-layers"></i> Full Stack Development</a>
+          <a href="webdesign.html" class="drop-link"><i class="bi bi-globe"></i> Web Design</a>
+          <a href="java.html" class="drop-link"><i class="bi bi-cup-hot"></i> Java Development</a>
+        </div>
+        <div class="drop-col">
+          <h4>Emerging Tech</h4>
+          <a href="Aiml.html" class="drop-link"><i class="bi bi-cpu"></i> AI & Machine Learning <span class="new-badge">NEW</span></a>
+          <a href="datascience.html" class="drop-link"><i class="bi bi-bar-chart-line"></i> Data Science <span class="new-badge">NEW</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Engineering <i class="bi bi-chevron-down"></i></a>
+      <div class="dropdown" style="min-width:460px;">
+        <div class="drop-col">
+          <h4>CAD / Design</h4>
+          <a href="autocad-civil.html" class="drop-link"><i class="bi bi-building"></i> AutoCAD Civil</a>
+          <a href="autocad-mech.html" class="drop-link"><i class="bi bi-gear"></i> AutoCAD Mechanical</a>
+          <a href="#" class="drop-link"><i class="bi bi-lightning"></i> AutoCAD Electrical</a>
+          <a href="#" class="drop-link"><i class="bi bi-box"></i> SolidWorks</a>
+        </div>
+        <div class="drop-col">
+          <h4>Simulation</h4>
+          <a href="#" class="drop-link"><i class="bi bi-bezier2"></i> STAAD Pro</a>
+          <a href="#" class="drop-link"><i class="bi bi-activity"></i> ANSYS</a>
+          <a href="#" class="drop-link"><i class="bi bi-calculator"></i> MATLAB / ETAP</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Commerce <i class="bi bi-chevron-down"></i></a>
+      <div class="dropdown" style="min-width:300px;">
+        <div class="drop-col">
+          <h4>Accounting & Finance</h4>
+          <a href="#" class="drop-link"><i class="bi bi-journal-text"></i> Tally Prime with GST</a>
+          <a href="#" class="drop-link"><i class="bi bi-cash-stack"></i> Financial Accounting</a>
+          <a href="#" class="drop-link"><i class="bi bi-table"></i> MS Excel (Advanced)</a>
+          <a href="#" class="drop-link"><i class="bi bi-receipt"></i> GST & Taxation</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item"><a href="gallery.html">Gallery</a></div>
+    <div class="nav-item"><a href="contact.html" style="color:var(--red);">Contact</a></div>
+  </div>
+  <button class="enq-btn" onclick="document.getElementById('enquiry-form').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+  <div class="hamburger" onclick="openDrawer()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawerOutside(event)">
+  <div class="drawer">
+    <div class="drawer-head">
+      <img src="images/cadpoint kumbakonam logo (1).png" alt="Cadpoint" onerror="this.style.display='none'">
+      <div class="drawer-close" onclick="closeDrawer()">✕</div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-gd')"><i class="bi bi-palette2"></i>&nbsp; Graphic Design <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-gd">
+          <a href="photoshop.html">Adobe Photoshop</a><a href="illustrator.html">Adobe Illustrator</a>
+          <a href="#">CorelDRAW</a><a href="Premiere.html">Adobe Premiere Pro</a><a href="aftereffects.html">After Effects</a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-prog')"><i class="bi bi-code-slash"></i>&nbsp; Programming <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-prog">
+          <a href="python.html">Python</a><a href="fullstack.html">Full Stack</a>
+          <a href="Aiml.html">AI & ML</a><a href="datascience.html">Data Science</a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-eng')"><i class="bi bi-gear"></i>&nbsp; Engineering <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-eng">
+          <a href="autocad-civil.html">AutoCAD Civil</a><a href="autocad-mech.html">AutoCAD Mechanical</a>
+          <a href="#">SolidWorks</a><a href="#">STAAD Pro</a>
+        </div>
+      </div>
+      <div class="drawer-group">
+        <div class="drawer-label" onclick="toggleAcc(this,'acc-comm')"><i class="bi bi-cash-coin"></i>&nbsp; Commerce <span class="arr">▾</span></div>
+        <div class="drawer-acc" id="acc-comm">
+          <a href="#">Tally Prime with GST</a><a href="#">MS Excel Advanced</a>
+        </div>
+      </div>
+      <a class="drawer-enq" href="#enquiry-form" onclick="closeDrawer()">Enquire Now <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>Contact Us</span>
+    </div>
+    <h1>Get in <span class="accent">Touch</span><br>With Us</h1>
+    <p>Have questions about our courses? Want to visit our centre? Our team is ready to help you take the next step in your career.</p>
+  </div>
+  <div class="hero-deco-ring">
+    <i class="bi bi-chat-dots hero-deco-icon"></i>
+  </div>
+</div>
+
+<!-- QUICK INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-inner">
+    <div class="info-chip">
+      <div class="info-chip-icon ic-red"><i class="bi bi-telephone-fill"></i></div>
+      <div>
+        <h4>Call Us</h4>
+        <p><a href="tel:+919894865423">+91 98948 65423</a></p>
+      </div>
+    </div>
+    <div class="info-chip">
+      <div class="info-chip-icon ic-gold"><i class="bi bi-envelope-fill"></i></div>
+      <div>
+        <h4>Email Us</h4>
+        <p><a href="mailto:cadpointkumbakonam@gmail.com">cadpointkumbakonam@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="info-chip">
+      <div class="info-chip-icon ic-blue"><i class="bi bi-geo-alt-fill"></i></div>
+      <div>
+        <h4>Visit Us</h4>
+        <p>Kumbakonam, Tamil Nadu</p>
+      </div>
+    </div>
+    <div class="info-chip">
+      <div class="info-chip-icon ic-green"><i class="bi bi-clock-fill"></i></div>
+      <div>
+        <h4>Open Hours</h4>
+        <p>Mon–Sat: 9 AM – 7 PM</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTACT SECTION -->
+<div class="contact-main">
+  <div class="contact-wrap">
+
+    <!-- LEFT: Details -->
+    <div class="contact-left">
+
+      <!-- Address Card -->
+      <div class="cleft-card anim-item">
+        <div class="cleft-card-header">
+          <div class="card-icon-wrap ciw-blue"><i class="bi bi-geo-alt-fill"></i></div>
+          <h3>Our Location</h3>
+        </div>
+        <p>Come visit us at our Kumbakonam centre — we're happy to walk you through all our courses in person.</p>
+        <div class="contact-detail-row">
+          <div class="cdr-icon cdr-navy"><i class="bi bi-building"></i></div>
+          <div>
+            <div class="cdr-label">Address</div>
+            <div class="cdr-val">Cadpoint IT Training Institute,<br>Kumbakonam, Thanjavur District,<br>Tamil Nadu – 612 001</div>
+          </div>
+        </div>
+        <div class="contact-detail-row">
+          <div class="cdr-icon cdr-red"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="cdr-label">Phone</div>
+            <div class="cdr-val"><a href="tel:+919894865423">+91 98948 65423</a></div>
+          </div>
+        </div>
+        <div class="contact-detail-row">
+          <div class="cdr-icon cdr-gold"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <div class="cdr-label">Email</div>
+            <div class="cdr-val"><a href="mailto:cadpointkumbakonam@gmail.com">cadpointkumbakonam@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hours Card -->
+      <div class="cleft-card anim-item">
+        <div class="cleft-card-header">
+          <div class="card-icon-wrap ciw-green"><i class="bi bi-clock-fill"></i></div>
+          <h3>Working Hours</h3>
+        </div>
+        <p>We're open 6 days a week. Drop in anytime during working hours for a free demo class.</p>
+        <div class="hours-grid">
+          <div class="hours-row"><div class="hr-icon"><i class="bi bi-calendar-day"></i></div><div><div class="day">Monday</div><div class="time">9:00 AM – 7:00 PM</div></div></div>
+          <div class="hours-row"><div class="hr-icon"><i class="bi bi-calendar-day"></i></div><div><div class="day">Tuesday</div><div class="time">9:00 AM – 7:00 PM</div></div></div>
+          <div class="hours-row"><div class="hr-icon"><i class="bi bi-calendar-day"></i></div><div><div class="day">Wednesday</div><div class="time">9:00 AM – 7:00 PM</div></div></div>
+          <div class="hours-row"><div class="hr-icon"><i class="bi bi-calendar-day"></i></div><div><div class="day">Thursday</div><div class="time">9:00 AM – 7:00 PM</div></div></div>
+          <div class="hours-row"><div class="hr-icon"><i class="bi bi-calendar-day"></i></div><div><div class="day">Friday</div><div class="time">9:00 AM – 7:00 PM</div></div></div>
+          <div class="hours-row"><div class="hr-icon"><i class="bi bi-calendar-day"></i></div><div><div class="day">Saturday</div><div class="time">9:00 AM – 5:00 PM</div></div></div>
+          <div class="hours-row closed"><div class="hr-icon"><i class="bi bi-x-circle-fill"></i></div><div><div class="day">Sunday</div><div class="time">Closed</div></div></div>
+        </div>
+      </div>
+
+      <!-- Social Card -->
+      <div class="cleft-card anim-item">
+        <div class="cleft-card-header">
+          <div class="card-icon-wrap ciw-gold"><i class="bi bi-share-fill"></i></div>
+          <h3>Follow Us</h3>
+        </div>
+        <p>Stay connected for course updates, placement news, and free webinars.</p>
+        <div class="social-row">
+          <a href="#" class="social-btn sb-wa"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="social-btn sb-ig"><i class="bi bi-instagram"></i> Instagram</a>
+          <a href="#" class="social-btn sb-yt"><i class="bi bi-youtube"></i> YouTube</a>
+          <a href="#" class="social-btn sb-li"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        </div>
+      </div>
+
+    </div><!-- /contact-left -->
+
+    <!-- RIGHT: Form -->
+    <div class="contact-right anim-item" id="enquiry-form">
+      <div class="form-top">
+        <div class="form-tag"><i class="bi bi-send-fill"></i> Send a Message</div>
+        <h2>Enquire About<br>Our Courses</h2>
+        <p>Fill in the form below and our counsellor will call you back within 24 hours — absolutely free.</p>
+      </div>
+
+      <div class="form-grid" id="contactForm">
+        <div class="field-wrap">
+          <label><i class="bi bi-person"></i> Full Name <span>*</span></label>
+          <div class="input-wrap">
+            <i class="bi bi-person input-icon"></i>
+            <input type="text" class="form-input" id="f-name" placeholder="e.g. Arjun Kumar" required>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <label><i class="bi bi-phone"></i> Mobile Number <span>*</span></label>
+          <div class="input-wrap">
+            <i class="bi bi-telephone input-icon"></i>
+            <input type="tel" class="form-input" id="f-phone" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+        <div class="field-wrap full">
+          <label><i class="bi bi-envelope"></i> Email Address</label>
+          <div class="input-wrap">
+            <i class="bi bi-envelope input-icon"></i>
+            <input type="email" class="form-input" id="f-email" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="field-wrap full">
+          <label><i class="bi bi-book"></i> Course of Interest <span>*</span></label>
+          <div class="input-wrap">
+            <i class="bi bi-mortarboard input-icon"></i>
+            <select class="form-select" id="f-course">
+              <option value="">— Select a Course —</option>
+              <optgroup label="🎨 Graphic Design">
+                <option>Adobe Photoshop</option>
+                <option>Adobe Illustrator</option>
+                <option>CorelDRAW</option>
+                <option>InDesign & Page Layout</option>
+                <option>Adobe Premiere Pro</option>
+                <option>After Effects</option>
+              </optgroup>
+              <optgroup label="💻 Programming">
+                <option>Python Programming</option>
+                <option>Full Stack Development</option>
+                <option>Web Design (HTML/CSS/JS)</option>
+                <option>Java Development</option>
+                <option>AI & Machine Learning</option>
+                <option>Data Science</option>
+              </optgroup>
+              <optgroup label="⚙️ Engineering">
+                <option>AutoCAD Civil</option>
+                <option>AutoCAD Mechanical</option>
+                <option>AutoCAD Electrical</option>
+                <option>SolidWorks</option>
+                <option>STAAD Pro</option>
+                <option>ANSYS</option>
+                <option>MATLAB / ETAP</option>
+              </optgroup>
+              <optgroup label="📊 Commerce">
+                <option>Tally Prime with GST</option>
+                <option>Financial Accounting</option>
+                <option>MS Excel (Advanced)</option>
+                <option>GST & Taxation</option>
+              </optgroup>
+              <option>PG Certificate Programs</option>
+              <option>Master Certification Programs</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-wrap full">
+          <label><i class="bi bi-display"></i> Preferred Learning Mode</label>
+          <div class="radio-group">
+            <div class="radio-opt">
+              <input type="radio" name="mode" id="m-centre" value="In-Centre" checked>
+              <label for="m-centre"><i class="bi bi-building"></i> In-Centre</label>
+            </div>
+            <div class="radio-opt">
+              <input type="radio" name="mode" id="m-online" value="Online">
+              <label for="m-online"><i class="bi bi-laptop"></i> Online</label>
+            </div>
+            <div class="radio-opt">
+              <input type="radio" name="mode" id="m-hybrid" value="Hybrid">
+              <label for="m-hybrid"><i class="bi bi-arrow-left-right"></i> Hybrid</label>
+            </div>
+          </div>
+        </div>
+        <div class="field-wrap full">
+          <label><i class="bi bi-chat-text"></i> Your Message (Optional)</label>
+          <div class="input-wrap">
+            <i class="bi bi-chat-left-text input-icon" style="top:16px;transform:none;"></i>
+            <textarea class="form-textarea" id="f-msg" placeholder="Tell us your background, preferred batch timing, or any questions..."></textarea>
+          </div>
+        </div>
+        <div class="submit-wrap">
+          <button class="submit-btn" onclick="submitForm()">
+            <i class="bi bi-send-fill"></i> Send Enquiry
+          </button>
+          <span class="submit-note"><i class="bi bi-check-circle-fill"></i> We reply within 24 hours</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAP SECTION -->
+<div class="map-section">
+  <div class="map-inner anim-item">
+    <div class="map-head">
+      <div class="map-head-left">
+        <div class="map-title-icon"><i class="bi bi-map-fill"></i></div>
+        <h2>Find Us on the Map</h2>
+      </div>
+      <a href="https://maps.google.com/?q=Kumbakonam,Tamil+Nadu" target="_blank" class="directions-btn">
+        <i class="bi bi-navigation-fill"></i> Get Directions
+      </a>
+    </div>
+    <div class="map-frame-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62699.26623978766!2d79.34580524999999!3d10.9601688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baa2f4e7f5c4e7f%3A0x1e4e7f5c4e7f5c4e!2sKumbakonam%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-head anim-item">
+      <div class="faq-tag"><i class="bi bi-question-circle-fill"></i> Common Questions</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-item anim-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q-left"><div class="faq-q-icon"><i class="bi bi-play-circle-fill"></i></div> Do you offer a free demo class before enrolling?</div>
+        <i class="bi bi-plus-lg faq-arr"></i>
+      </div>
+      <div class="faq-a">Yes! We offer a free demo class for any course. Just walk in or call us to schedule your demo session — no commitment required.</div>
+    </div>
+    <div class="faq-item anim-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q-left"><div class="faq-q-icon"><i class="bi bi-laptop"></i></div> Are the courses available online or only in-centre?</div>
+        <i class="bi bi-plus-lg faq-arr"></i>
+      </div>
+      <div class="faq-a">All our courses are available in three modes: In-Centre (at our Kumbakonam branch), Online (live interactive sessions), and Hybrid (a mix of both). You can choose what suits your schedule best.</div>
+    </div>
+    <div class="faq-item anim-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q-left"><div class="faq-q-icon"><i class="bi bi-award-fill"></i></div> What certificate will I receive after completing the course?</div>
+        <i class="bi bi-plus-lg faq-arr"></i>
+      </div>
+      <div class="faq-a">You will receive an ISO certified course completion certificate from Cadpoint, which is nationally recognised. For specific programs, you may also receive certificates from our partners like NASSCOM (FutureSkills Prime) and EC-Council.</div>
+    </div>
+    <div class="faq-item anim-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q-left"><div class="faq-q-icon"><i class="bi bi-briefcase-fill"></i></div> Is there placement assistance after course completion?</div>
+        <i class="bi bi-plus-lg faq-arr"></i>
+      </div>
+      <div class="faq-a">Yes, we provide 100% placement guidance support including resume building, mock interviews, job portal access, and direct referrals to our hiring partner companies.</div>
+    </div>
+    <div class="faq-item anim-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q-left"><div class="faq-q-icon"><i class="bi bi-credit-card-fill"></i></div> What are the fee payment options available?</div>
+        <i class="bi bi-plus-lg faq-arr"></i>
+      </div>
+      <div class="faq-a">We offer affordable fees with flexible instalment options. You can pay by cash, UPI, bank transfer, or in easy monthly instalments. Contact us directly for the exact fee structure of your chosen course.</div>
+    </div>
+    <div class="faq-item anim-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q-left"><div class="faq-q-icon"><i class="bi bi-person-check-fill"></i></div> Can I join a course if I have no prior knowledge?</div>
+        <i class="bi bi-plus-lg faq-arr"></i>
+      </div>
+      <div class="faq-a">Absolutely! Most of our courses start from the basics. Whether you're a student, job-seeker, or working professional with zero prior knowledge, our trainers will guide you step-by-step from scratch.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="bi bi-check-circle-fill"></i> &nbsp; Enquiry sent! We'll call you back soon.</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><i class="bi bi-patch-check-fill"></i> ISO CERTIFIED</span>
+    <span class="marquee-item"><i class="bi bi-building-check"></i> NASSCOM PARTNER</span>
+    <span class="marquee-item"><i class="bi bi-people-fill"></i> 5000+ STUDENTS</span>
+    <span class="marquee-item"><i class="bi bi-briefcase-fill"></i> PLACEMENT GUIDANCE</span>
+    <span class="marquee-item"><i class="bi bi-tag-fill"></i> AFFORDABLE FEES</span>
+    <span class="marquee-item"><i class="bi bi-arrow-left-right"></i> HYBRID LEARNING</span>
+    <span class="marquee-item"><i class="bi bi-patch-check-fill"></i> ISO CERTIFIED</span>
+    <span class="marquee-item"><i class="bi bi-building-check"></i> NASSCOM PARTNER</span>
+    <span class="marquee-item"><i class="bi bi-people-fill"></i> 5000+ STUDENTS</span>
+    <span class="marquee-item"><i class="bi bi-briefcase-fill"></i> PLACEMENT GUIDANCE</span>
+    <span class="marquee-item"><i class="bi bi-tag-fill"></i> AFFORDABLE FEES</span>
+    <span class="marquee-item"><i class="bi bi-arrow-left-right"></i> HYBRID LEARNING</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-text">CADPOINT</div>
+      <p>ISO Certified IT & ITES Training Institute. Innovate. Learn. Lead. Empowering students with industry-aligned technology skills.</p>
+      <div class="footer-contact-links">
+        <a href="tel:+919894865423"><i class="bi bi-telephone-fill"></i> +91 98948 65423</a>
+        <a href="mailto:cadpointkumbakonam@gmail.com"><i class="bi bi-envelope-fill"></i> cadpointkumbakonam@gmail.com</a>
+        <a href="#"><i class="bi bi-geo-alt-fill"></i> Locate Us – Kumbakonam</a>
+      </div>
+    </div>
+    <div>
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Post Graduate Certificates</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Master Certifications</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Software Development</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Industrial Automation</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Special Programs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> About Us</a></li>
+        <li><a href="gallery.html"><i class="bi bi-chevron-right"></i> Gallery</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Events</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Blog</a></li>
+        <li><a href="contact.html"><i class="bi bi-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Students</h4>
+      <ul>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Student Login</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Student Corner</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Career Support</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Placements Guidance</a></li>
+        <li><a href="#"><i class="bi bi-chevron-right"></i> Locate Centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Cadpoint Kumbakonam. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service · Sitemap</span>
+  </div>
+</footer>
+
+<script>
+/* ── DRAWER ── */
+function openDrawer(){ document.getElementById('drawerOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeDrawer(){ document.getElementById('drawerOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeDrawerOutside(e){ if(e.target===document.getElementById('drawerOverlay')) closeDrawer(); }
+function toggleAcc(label,id){
+  const acc=document.getElementById(id), isOpen=acc.classList.contains('open');
+  document.querySelectorAll('.drawer-acc').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.drawer-label').forEach(l=>l.classList.remove('open-acc'));
+  if(!isOpen){ acc.classList.add('open'); label.classList.add('open-acc'); }
+}
+
+/* ── FAQ ── */
+function toggleFaq(q){
+  const a = q.nextElementSibling;
+  const isOpen = q.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(el=>el.classList.remove('open'));
+  document.querySelectorAll('.faq-a').forEach(el=>el.classList.remove('open'));
+  if(!isOpen){ q.classList.add('open'); a.classList.add('open'); }
+}
+
+/* ── FORM SUBMIT ── */
+function submitForm(){
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const course= document.getElementById('f-course').value;
+  if(!name){ alert('Please enter your full name.'); return; }
+  if(!phone){ alert('Please enter your mobile number.'); return; }
+  if(!course){ alert('Please select a course of interest.'); return; }
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 4000);
+  document.getElementById('f-name').value='';
+  document.getElementById('f-phone').value='';
+  document.getElementById('f-email').value='';
+  document.getElementById('f-course').value='';
+  document.getElementById('f-msg').value='';
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{ threshold:0.07 });
+document.querySelectorAll('.anim-item').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
